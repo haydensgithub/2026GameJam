@@ -63,7 +63,8 @@ public class GenericSoldier : ControllableBody, IControllableBody
     public override void OnUnpossessed()
     {
         print("Nothing here");
-    override public void PressPrimary()
+    }
+    public override void PressPrimary()
     {
         if (shootingComponent != null) shootingComponent.TryShoot();
     }
