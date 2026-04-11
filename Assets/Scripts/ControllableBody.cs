@@ -28,7 +28,11 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     public float jumpStrength = 8.0f;
     public float gravity = -9.81f;
     public bool bGravityEnabled = true;
-    
+
+    // Ground checking
+    public LayerMask groundMask;
+    public float groundCheckDistance = 0.2f;
+
     public Vector3 verticalVelocity;
     private CharacterController bodyCharController;
 
@@ -42,18 +46,22 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     public void BodyUpdate()
     {
         if (bGravityEnabled) GravityUpdate();
+
+
     }
 
     public void GravityUpdate()
     {
+        bool Grounded = CheckIsGrounded();
         // This should keep us glued to mild slopes or bumps instead of launching upwards
-        if (bodyCharController.isGrounded && verticalVelocity.y < 0) verticalVelocity.y = -2;
+        //if (Grounded && verticalVelocity.y < 0) verticalVelocity.y = -2;
 
-        if (!bodyCharController.isGrounded)
+        if (!Grounded)
         {
             verticalVelocity.y += gravity * Time.deltaTime;
-            bodyCharController.Move(verticalVelocity * Time.deltaTime);
         }
+
+        bodyCharController.Move(verticalVelocity * Time.deltaTime);
     }
 
     public Vector3 GetMoveDirection(Vector2 move)
@@ -69,8 +77,14 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         return moveVector;
     }
 
+    public bool CheckIsGrounded()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundMask);
+    }
 
-    // Interface implementation
+    ///
+    // Interface implementation ///
+    ///
     virtual public void OnPossessed(PlayerBrain brain)
     {
         print("on possessed called");

@@ -16,7 +16,7 @@ public class GenericSoldier : ControllableBody, IControllableBody
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         BodyUpdate();
     }
@@ -45,8 +45,11 @@ public class GenericSoldier : ControllableBody, IControllableBody
 
     override public void PressJump()
     {
-        if (charController.isGrounded) print("Grounded");
+        if (CheckIsGrounded())
+        {
+            verticalVelocity.y = jumpStrength;
+        }
         else print("Not grounded");
-        verticalVelocity.y += jumpStrength;
+        
     }
 }
