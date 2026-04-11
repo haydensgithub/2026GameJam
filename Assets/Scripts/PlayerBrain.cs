@@ -43,7 +43,11 @@ public class PlayerBrain : MonoBehaviour
             if (inputActions.Player.BodyHop.WasPressedThisFrame()) TryBodyHop();
             if (inputActions.Player.Jump.WasPressedThisFrame()) currentBody.PressJump();
         }
-    }
+        if (inputActions.Player.Attack.WasPressedThisFrame())
+        {
+          if (currentBody != null) currentBody.PressPrimary();
+        }
+  }
 
     // Gamepla actions
     void TryBodyHop()

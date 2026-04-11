@@ -4,51 +4,84 @@ using UnityEngine.InputSystem.XR;
 
 public interface IControllableBody
 {
-    public void OnPossessed(PlayerBrain brain);
-    public void OnUnpossessed();
-    public void SetMoveInput(Vector2 move);
-    public void SetAimInput(Vector2 aim, float mouseSensitivity);
-    public void PressPrimary();
-    public void PressSprint();
-    public void PressJump();
-    public void ReleaseJump();
-    public void PressCrouch();
-    public void ReleaseCrouch();    
+  public void OnPossessed(PlayerBrain brain);
+  public void OnUnpossessed();
+  public void SetMoveInput(Vector2 move);
+  public void SetAimInput(Vector2 aim, float mouseSensitivity);
+  public void PressPrimary();
+  public void PressSprint();
+  public void PressJump();
+  public void ReleaseJump();
+  public void PressCrouch();
+  public void ReleaseCrouch();
 
-    public Transform GetCameraTarget();
-    public bool IsDead { get; }
+  public Transform GetCameraTarget();
+  public bool IsDead { get; }
 }
 
 public class ControllableBody : MonoBehaviour, IControllableBody
 {
-    public bool IsDead => throw new System.NotImplementedException();
+  public bool IsDead => false;
 
-    public CameraLocation CameraLocation;
-    public float walkSpeed = 8.0f;
-    public float jumpStrength = 8.0f;
-    public float gravity = -9.81f;
-    public bool bGravityEnabled = true;
+  public CameraLocation CameraLocation;
+  public float walkSpeed = 8.0f;
+  public float jumpStrength = 8.0f;
+  public float gravity = -9.81f;
+  public bool bGravityEnabled = true;
 
-    // Ground checking
-    public LayerMask groundMask;
-    public float groundCheckDistance = 0.2f;
+  public LayerMask groundMask;
+  public float groundCheckDistance = 0.2f;
 
-    public Vector3 verticalVelocity;
-    private CharacterController bodyCharController;
+  public Vector3 verticalVelocity;
+  private CharacterController bodyCharController;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public void BodyStart()
+  public void BodyStart()
+  {
+    bodyCharController = GetComponent<CharacterController>();
+  }
+
+  public void BodyUpdate()
+  {
+    if (bGravityEnabled) GravityUpdate();
+  }
+
+  public void GravityUpdate()
+  {
+    bool Grounded = CheckIsGrounded();
+    if (!Grounded)
     {
-        bodyCharController = GetComponent<CharacterController>();
+      verticalVelocity.y += gravity * Time.deltaTime;
     }
+    bodyCharController.Move(verticalVelocity * Time.deltaTime);
+  }
 
-    // Update is called once per frame
-    public void BodyUpdate()
-    {
-        if (bGravityEnabled) GravityUpdate();
+  public Vector3 GetMoveDirection(Vector2 move)
+  {
+    Vector3 forward = transform.forward;
+    Vector3 right = transform.right;
+    forward.y = 0f;
+    right.y = 0f;
+    forward = forward.normalized;
+    right = right.normalized;
+    Vector3 moveVector = (forward * move.y + right * move.x).normalized;
+    return moveVector;
+  }
 
+  public bool CheckIsGrounded()
+  {
+    return Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundMask);
+  }
 
-    }
+  virtual public void OnPossessed(PlayerBrain brain) { }
+  virtual public void OnUnpossessed() { }
+  virtual public void SetMoveInput(Vector2 move) { }
+  virtual public void SetAimInput(Vector2 aim, float mouseSensitivity) { }
+  virtual public void PressPrimary() { }
+  virtual public void PressSprint() { }
+  virtual public void PressJump() { }
+  virtual public void ReleaseJump() { }
+  virtual public void PressCrouch() { }
+  virtual public void ReleaseCrouch() { }
 
     public void GravityUpdate()
     {

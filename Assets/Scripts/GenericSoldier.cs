@@ -6,13 +6,15 @@ public class GenericSoldier : ControllableBody, IControllableBody
     private float cameraYaw;
     private float cameraPitch;
     private CharacterController charController;
+    private ShootingComponent shootingComponent;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+  // Start is called once before the first execution of Update after the MonoBehaviour is created
+  void Start()
     {
         BodyStart();
         charController = GetComponent<CharacterController>();
+        shootingComponent = GetComponent<ShootingComponent>();
     }
 
     // Update is called once per frame
@@ -61,5 +63,8 @@ public class GenericSoldier : ControllableBody, IControllableBody
     public override void OnUnpossessed()
     {
         print("Nothing here");
+    override public void PressPrimary()
+    {
+        if (shootingComponent != null) shootingComponent.TryShoot();
     }
 }
