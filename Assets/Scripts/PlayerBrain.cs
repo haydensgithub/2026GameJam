@@ -40,7 +40,11 @@ public class PlayerBrain : MonoBehaviour
             currentBody.SetAimInput(Look, mouseSensitivity);
             if (inputActions.Player.Jump.WasPressedThisFrame()) currentBody.PressJump();
         }
-    }
+        if (inputActions.Player.Attack.WasPressedThisFrame())
+        {
+          if (currentBody != null) currentBody.PressPrimary();
+        }
+  }
 
     void PossessBody(ControllableBody Newbody)
     {
