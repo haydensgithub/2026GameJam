@@ -10,21 +10,22 @@ public class PlayerBrain : MonoBehaviour
     public float mouseSensitivity = 1;
     public float possessRange = 100;
     public LayerMask possessLayer;
-
+    public GameObject LossPanel;
 
     private InputSystem_Actions inputActions;
     public ControllableBody currentBody;
+    public Camera myCamera;
+
     private void Awake()
     {
         inputActions = new InputSystem_Actions();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        inputActions.Enable();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        inputActions.Enable();
-        
         // Call the possessed function if we start with a body
         if (firstBody != null) PossessBody(firstBody);
     }
@@ -51,10 +52,10 @@ public class PlayerBrain : MonoBehaviour
         }
   }
 
-    // Gamepla actions
+    // Gameplay actions
     void TryBodyHop()
     {
-        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+        Ray ray = new Ray(myCamera.transform.position, myCamera.transform.forward);
 
         RaycastHit[] hits = Physics.RaycastAll(ray, possessRange, possessLayer);
 
@@ -86,6 +87,15 @@ public class PlayerBrain : MonoBehaviour
         cameraTarget.transform.SetParent(currentBody.CameraLocation.transform);
         cameraTarget.transform.localPosition = new Vector3(0, 0, 0);
         cameraTarget.transform.localRotation = new Quaternion(0,0,0,0);
+    }
+
+    public void LoseGame()
+    {
+        inputActions.Disable();
+        LossPanel.gameObject.SetActive(true);
+        gameObject.SetActive(false);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     // Base input handling

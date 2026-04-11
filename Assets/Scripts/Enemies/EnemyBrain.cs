@@ -1,9 +1,11 @@
 using UnityEngine;
+using static UnityEngine.UI.Image;
 
 public class EnemyBrain : MonoBehaviour
 {
     public PlayerBrain Player;
     public ControllableBody Body;
+    public LayerMask groundLayer;
     public float StrafeSwitchInterval = 4;
 
     private bool StrafeLeft;
@@ -34,6 +36,15 @@ public class EnemyBrain : MonoBehaviour
     public float DistanceToPlayer()
     {
         return Vector3.Distance(Player.currentBody.transform.position, Body.transform.position);
+    }
+
+    public float DistanceToGround()
+    {
+        if (Physics.Raycast(Body.transform.position, Vector3.down, out RaycastHit hit, 100, groundLayer))
+        {
+            return hit.distance;
+        }
+        else return 0;
     }
 
     protected void LookAtPlayer()

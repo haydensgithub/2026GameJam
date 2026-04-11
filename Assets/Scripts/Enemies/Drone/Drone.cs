@@ -57,12 +57,13 @@ public class Drone : ControllableBody, IControllableBody
 
     public override void OnPossessed(PlayerBrain brain)
     {
-        print("Raghhh I've been possessed");
+        base.OnPossessed(brain);
+        verticalVelocity = new Vector3 (0, 0, 0);
     }
 
     public override void OnUnpossessed()
     {
-        print("Nothing here");
+        base.OnUnpossessed();
     }
     public override void PressPrimary()
     {

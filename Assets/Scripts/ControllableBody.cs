@@ -25,6 +25,8 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     public EnemyBrain Brain;
     public CameraLocation CameraLocation;
 
+    public int MaxHealth = 4;
+    private int Health = 4;
     public float playerWalkSpeed = 8.0f;
     public float enemyWalkSpeed = 4.0f;
     public float jumpStrength = 8.0f;
@@ -42,30 +44,42 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     public Vector3 verticalVelocity;
     protected float walkSpeed;
     private CharacterController bodyCharController;
+    protected PlayerBrain playerBrain;
 
     // Used as a switch to see if the enemybrain should control this body
-    private bool FreeThinker = true;
+    public bool FreeThinker = true;
 
     public void BodyStart()
     {
         bodyCharController = GetComponent<CharacterController>();
         walkSpeed = enemyWalkSpeed;
+        Health = MaxHealth;
     }
 
     public void BodyUpdate()
     {
-        if (bGravityEnabled) GravityUpdate();
+        GravityUpdate();
         if (FreeThinker) Brain.BrainUpdate();
     }
 
     public void GravityUpdate()
     {
         bool Grounded = CheckIsGrounded();
-        if (!Grounded)
-        {
-            verticalVelocity.y += gravity * Time.deltaTime;
-        }
+        if(bGravityEnabled && !Grounded) verticalVelocity.y += gravity * Time.deltaTime;
         bodyCharController.Move(verticalVelocity * Time.deltaTime);
+    }
+
+    public void TryHitBody(int Damage)
+    {
+        Health -= Damage;
+
+        if (Health <= 0) Die();
+    }
+
+    private void Die()
+    {
+        if (FreeThinker) Destroy(gameObject);
+        else if (playerBrain) playerBrain.LoseGame();
     }
 
     public Vector3 GetMoveDirection(Vector2 move)
@@ -92,12 +106,14 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     {
         FreeThinker = false;
         walkSpeed = playerWalkSpeed;
+        playerBrain = brain;
     }
 
     virtual public void OnUnpossessed()
     {
         FreeThinker = true;
         walkSpeed = enemyWalkSpeed;
+        playerBrain = null;
     }
 
     virtual public void SetMoveInput(Vector2 move)

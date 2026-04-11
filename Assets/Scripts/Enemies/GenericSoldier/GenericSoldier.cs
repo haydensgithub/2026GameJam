@@ -7,12 +7,16 @@ public class GenericSoldier : ControllableBody, IControllableBody
     private ShootingComponent shootingComponent;
 
 
-  // Start is called once before the first execution of Update after the MonoBehaviour is created
-  void Start()
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Awake()
     {
-        BodyStart();
         charController = GetComponent<CharacterController>();
         shootingComponent = GetComponent<ShootingComponent>();
+    }
+    void Start()
+    {
+        BodyStart();
     }
 
     // Update is called once per frame
@@ -64,7 +68,7 @@ public class GenericSoldier : ControllableBody, IControllableBody
     }
     public override void PressPrimary()
     {
-        if (shootingComponent != null) shootingComponent.TryShoot(false, Camera.main.transform.rotation);
         
+        if (shootingComponent != null) shootingComponent.TryShoot(false, playerBrain.myCamera.transform.rotation);
     }
 }

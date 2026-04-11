@@ -127,3 +127,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 1
   lifetime: 5
+  Damage: 1
+  EnemyProjectile: 0

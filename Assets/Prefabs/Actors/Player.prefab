@@ -226,6 +226,9 @@ MonoBehaviour:
   possessLayer:
     serializedVersion: 2
     m_Bits: 64
+  LossPanel: {fileID: 0}
+  currentBody: {fileID: 0}
+  myCamera: {fileID: 2909780559105913649}
 --- !u!1001 &2783988153866316277
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -4,6 +4,8 @@ public class Projectile : MonoBehaviour
 {
   public float speed = 20f;
   public float lifetime = 5f;
+    public int Damage = 1;
+    public bool EnemyProjectile = true;
   private string targetTag;
 
   // Sets which tag this projectile can hit, called when projectile is spawned
@@ -22,6 +24,21 @@ public class Projectile : MonoBehaviour
   // On collision checks if the hit object has the correct tag then logs hit and destroys
   void OnTriggerEnter(Collider other)
   {
-        print("Projectile collide");
+        ControllableBody body;
+        if(body = other.gameObject.GetComponent<ControllableBody>())
+        {
+            // Case for enemy hitting a player
+            if(!body.FreeThinker && EnemyProjectile)
+            {
+                body.TryHitBody(Damage);
+                Destroy(gameObject);
+            }
+            // Case for player hitting an enemy
+            else if(body.FreeThinker && !EnemyProjectile)
+            {
+                body.TryHitBody(Damage);
+                Destroy(gameObject);
+            }
+        }
   }
 }

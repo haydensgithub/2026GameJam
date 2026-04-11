@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 947101702480429017}
   - component: {fileID: 6195167002301130561}
   - component: {fileID: 7060539826569822896}
+  - component: {fileID: 8362908167893759762}
   m_Layer: 6
   m_Name: Drone
   m_TagString: Untagged
@@ -72,8 +73,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 241ebfd3377be8040917af28a22b2072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Drone
+  Brain: {fileID: 8362908167893759762}
   CameraLocation: {fileID: 4506653465032045553}
-  walkSpeed: 8
+  MaxHealth: 4
+  playerWalkSpeed: 8
+  enemyWalkSpeed: 4
   jumpStrength: 8
   gravity: -9.81
   bGravityEnabled: 0
@@ -81,10 +85,34 @@ MonoBehaviour:
   cameraPitch: 0
   groundMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   groundCheckDistance: 0.2
   verticalVelocity: {x: 0, y: 0, z: 0}
+  FreeThinker: 1
   flySpeed: 2
+--- !u!114 &8362908167893759762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143983731592613547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 151df9294b006a545b3f88c258e20252, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DroneBrain
+  Player: {fileID: 0}
+  Body: {fileID: 7060539826569822896}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  StrafeSwitchInterval: 4
+  ShootingRange: 5
+  ScaredRange: 3
+  HoverFloor: 4
+  HoverCeiling: 6
+  ShootCooldown: 1
 --- !u!1 &2672266666985562338
 GameObject:
   m_ObjectHideFlags: 0
