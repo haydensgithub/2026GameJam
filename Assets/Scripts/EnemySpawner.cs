@@ -3,50 +3,70 @@ using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
-	public GameObject enemyPrefab;
-	public float spawnRadius = 10f;
+  public GameObject enemyPrefab;
 
-	public float minSpawnTime = 1f;
-	public float maxSpawnTime = 3f;
+  public float minSpawnRadius = 10f;
+  public float maxSpawnRadius = 20f;
 
-	public CircleCollider2D circleCollider2D;
+  public float initialSpawnTime = 8f;   // Start slow
+  public float minSpawnTime = 2f;        // Never faster than this
+  public float spawnRateIncrease = 0.02f; // Increase rate very gradually
 
-	void Start()
-	{
-		StartCoroutine(SpawnEnemies());
-	}
+  public int maxEnemies = 10;            // Enemy cap
 
-	IEnumerator SpawnEnemies()
-	{
-		while (true)
-		{
-			float waitTime = Random.Range(minSpawnTime, maxSpawnTime);
-			yield return new WaitForSeconds(waitTime);
+  private float currentSpawnTime;
+  private Transform playerTransform;
 
-			SpawnEnemy();
-		}
-	}
+  void Start()
+  {
+    currentSpawnTime = initialSpawnTime;
+    PlayerBrain brain = FindFirstObjectByType<PlayerBrain>();
+    if (brain != null) playerTransform = brain.transform;
 
-	void SpawnEnemy()
-	{
-		Vector3 spawnPosition = GetRandomPoint();
-		Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-	}
+    StartCoroutine(SpawnEnemies());
+  }
 
-	Vector3 GetRandomPoint()
-	{
-		float radius = spawnRadius;
-		if (circleCollider2D != null)
-			radius = circleCollider2D.radius * transform.localScale.x;
+  void Update()
+  {
+    currentSpawnTime -= spawnRateIncrease * Time.deltaTime;
+    currentSpawnTime = Mathf.Max(currentSpawnTime, minSpawnTime);
+  }
 
-		Vector3 spawnPosition = new Vector3(
-		Random.Range(circleCollider2D.bounds.min.x, circleCollider2D.bounds.min.x),
-		Random.Range(circleCollider2D.bounds.min.y, circleCollider2D.bounds.max.y),
-		0
-		);
+  IEnumerator SpawnEnemies()
+  {
+    while (true)
+    {
+      yield return new WaitForSeconds(currentSpawnTime);
 
-		return spawnPosition;
-	}
+      // Only spawn if under the cap
+      if (GameObject.FindGameObjectsWithTag("Enemy").Length < maxEnemies)
+      {
+        SpawnEnemy();
+      }
+    }
+  }
+
+  void SpawnEnemy()
+  {
+    if (playerTransform == null) return;
+    Vector3 spawnPosition = GetRandomPointAroundPlayer();
+    Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+  }
+
+  Vector3 GetRandomPointAroundPlayer()
+  {
+    float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
+    float distance = Random.Range(minSpawnRadius, maxSpawnRadius);
+
+    Vector3 offset = new Vector3(
+        Mathf.Cos(angle) * distance,
+        0f,
+        Mathf.Sin(angle) * distance
+    );
+
+    return playerTransform.position + offset;
+  }
 }
+
 
 
