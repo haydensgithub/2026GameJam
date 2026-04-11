@@ -52,4 +52,14 @@ public class GenericSoldier : ControllableBody, IControllableBody
         else print("Not grounded");
         
     }
+
+    public override void OnPossessed(PlayerBrain brain)
+    {
+        print("Raghhh I've been possessed");
+    }
+
+    public override void OnUnpossessed()
+    {
+        print("Nothing here");
+    }
 }

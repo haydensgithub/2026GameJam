@@ -90,7 +90,7 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         print("on possessed called");
     }
 
-    public void OnUnpossessed()
+    virtual public void OnUnpossessed()
     {
         throw new System.NotImplementedException();
     }

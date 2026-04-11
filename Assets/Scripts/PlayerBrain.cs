@@ -8,6 +8,8 @@ public class PlayerBrain : MonoBehaviour
     public ControllableBody firstBody;
     public CameraFollowTarget cameraTarget;
     public float mouseSensitivity = 1;
+    public float possessRange = 100;
+    public LayerMask possessLayer;
 
 
     private InputSystem_Actions inputActions;
@@ -38,10 +40,34 @@ public class PlayerBrain : MonoBehaviour
         {
             currentBody.SetMoveInput(Move);
             currentBody.SetAimInput(Look, mouseSensitivity);
+            if (inputActions.Player.BodyHop.WasPressedThisFrame()) TryBodyHop();
             if (inputActions.Player.Jump.WasPressedThisFrame()) currentBody.PressJump();
         }
     }
 
+    // Gamepla actions
+    void TryBodyHop()
+    {
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+
+        RaycastHit[] hits = Physics.RaycastAll(ray, possessRange, possessLayer);
+
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+
+        foreach (var hit in hits)
+        {
+            ControllableBody body = hit.collider.GetComponentInParent<ControllableBody>();
+
+            if (body == null)
+                continue;
+
+            if (body == currentBody)
+                continue;
+
+            PossessBody(body);
+            return;
+        }
+    }
     void PossessBody(ControllableBody Newbody)
     {
         if (Newbody == null) return;
@@ -52,8 +78,11 @@ public class PlayerBrain : MonoBehaviour
         currentBody.OnPossessed(this);
 
         cameraTarget.transform.SetParent(currentBody.CameraLocation.transform);
+        cameraTarget.transform.localPosition = new Vector3(0, 0, 0);
+        cameraTarget.transform.localRotation = new Quaternion(0,0,0,0);
     }
 
+    // Base input handling
     Vector2 GetBrainLook()
     {
         Vector2 MouseLook = inputActions.Player.Look.ReadValue<Vector2>();
