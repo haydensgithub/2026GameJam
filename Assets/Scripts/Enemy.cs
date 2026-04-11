@@ -90,10 +90,10 @@ public class Enemy : ControllableBody, IControllableBody
     {
       SetMoveInput(new Vector2(0, 1));
     }
-    else
-    {
-      if (shootingComponent != null) shootingComponent.TryShoot();
-    }
+   // else
+   // {
+      //if (shootingComponent != null) shootingComponent.TryShoot();
+    //}
   }
 
   // Drone enemy maintains hover height, moves toward player until in range then shoots
@@ -114,10 +114,10 @@ public class Enemy : ControllableBody, IControllableBody
     {
       SetMoveInput(new Vector2(0, 1));
     }
-    else
-    {
-      if (shootingComponent != null) shootingComponent.TryShoot();
-    }
+    //else
+    //{
+    //  if (shootingComponent != null) shootingComponent.TryShoot(true);
+    //}
   }
 
   // Brute enemy always chases the player with no stopping distance

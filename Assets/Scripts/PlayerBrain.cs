@@ -13,7 +13,7 @@ public class PlayerBrain : MonoBehaviour
 
 
     private InputSystem_Actions inputActions;
-    private ControllableBody currentBody;
+    public ControllableBody currentBody;
     private void Awake()
     {
         inputActions = new InputSystem_Actions();
@@ -42,6 +42,8 @@ public class PlayerBrain : MonoBehaviour
             currentBody.SetAimInput(Look, mouseSensitivity);
             if (inputActions.Player.BodyHop.WasPressedThisFrame()) TryBodyHop();
             if (inputActions.Player.Jump.WasPressedThisFrame()) currentBody.PressJump();
+            if (inputActions.Player.Jump.IsPressed()) currentBody.PressJump();
+            if (inputActions.Player.Crouch.IsPressed()) currentBody.PressCrouch();
         }
         if (inputActions.Player.Attack.WasPressedThisFrame())
         {

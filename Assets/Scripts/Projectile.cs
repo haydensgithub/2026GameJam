@@ -22,17 +22,6 @@ public class Projectile : MonoBehaviour
   // On collision checks if the hit object has the correct tag then logs hit and destroys
   void OnTriggerEnter(Collider other)
   {
-    if (other.CompareTag(targetTag))
-    {
-      Debug.Log("Projectile hit " + other.name);
-      Destroy(gameObject);
-      return;
-    }
-
-    // Destroy on hitting anything that isnt another projectile
-    if (!other.CompareTag("Projectile"))
-    {
-      Destroy(gameObject);
-    }
+        print("Projectile collide");
   }
 }

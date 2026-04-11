@@ -2,42 +2,44 @@ using UnityEngine;
 
 public class ShootingComponent : MonoBehaviour
 {
-  public GameObject projectilePrefab;
-  public Transform firePoint;
-  public float cooldown = 0.3f;
-  public float projectileSpeed = 20f;
-  public string targetTag;
+    public GameObject enemyProjectilePrefab;
+    public GameObject playerProjectilePrefab;
+    public Transform firePoint;
+    public float cooldown = 0.3f;
+    public float projectileSpeed = 20f;
+    public string targetTag;
 
-  private float lastShotTime = 0f;
+    private float lastShotTime = 0f;
 
-  // Called by other scripts to attempt a shot, respects cooldown
-  public bool TryShoot()
-  {
-    if (Time.time - lastShotTime >= cooldown)
+    // Called by other scripts to attempt a shot, respects cooldown
+    public bool TryShoot(bool EnemyShoot, Quaternion SpecialRotation)
     {
-      Shoot();
-      lastShotTime = Time.time;
-      return true;
-    }
-    return false;
-  }
-
-  // Spawns the projectile at the fire point and initializes it
-  private void Shoot()
-  {
-    if (projectilePrefab == null || firePoint == null)
-    {
-      Debug.Log("ShootingComponent on " + gameObject.name + " is missing projectile or firepoint!");
-      return;
+        if (Time.time - lastShotTime >= cooldown)
+        {
+            Shoot(EnemyShoot, SpecialRotation);
+            lastShotTime = Time.time;
+            return true;
+        }
+        return false;
     }
 
-    GameObject proj = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
-    Projectile projectile = proj.GetComponent<Projectile>();
-
-    if (projectile != null)
+    // Spawns the projectile at the fire point and initializes it
+    private void Shoot(bool EnemyShoot, Quaternion SpecialRotation)
     {
-      projectile.speed = projectileSpeed;
-      projectile.Initialize(targetTag);
+        if (enemyProjectilePrefab == null || firePoint == null || playerProjectilePrefab == null)
+        {
+            Debug.Log("ShootingComponent on " + gameObject.name + " is missing projectile or firepoint!");
+            return;
+        }
+        GameObject proj;
+        if (EnemyShoot) proj = Instantiate(enemyProjectilePrefab, firePoint.position, SpecialRotation);
+        else proj = Instantiate(playerProjectilePrefab, firePoint.position, SpecialRotation);
+        Projectile projectile = proj.GetComponent<Projectile>();
+
+        if (projectile != null)
+        {
+            projectile.speed = projectileSpeed;
+            projectile.Initialize(targetTag);
+        }
     }
-  }
 }

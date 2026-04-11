@@ -3,8 +3,6 @@ using UnityEngine.UIElements;
 
 public class GenericSoldier : ControllableBody, IControllableBody
 {
-    private float cameraYaw;
-    private float cameraPitch;
     private CharacterController charController;
     private ShootingComponent shootingComponent;
 
@@ -57,15 +55,16 @@ public class GenericSoldier : ControllableBody, IControllableBody
 
     public override void OnPossessed(PlayerBrain brain)
     {
-        print("Raghhh I've been possessed");
+        base.OnPossessed(brain);
     }
 
     public override void OnUnpossessed()
     {
-        print("Nothing here");
+        base.OnUnpossessed();
     }
     public override void PressPrimary()
     {
-        if (shootingComponent != null) shootingComponent.TryShoot();
+        if (shootingComponent != null) shootingComponent.TryShoot(false, Camera.main.transform.rotation);
+        
     }
 }

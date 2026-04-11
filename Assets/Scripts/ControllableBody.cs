@@ -4,85 +4,100 @@ using UnityEngine.InputSystem.XR;
 
 public interface IControllableBody
 {
-  public void OnPossessed(PlayerBrain brain);
-  public void OnUnpossessed();
-  public void SetMoveInput(Vector2 move);
-  public void SetAimInput(Vector2 aim, float mouseSensitivity);
-  public void PressPrimary();
-  public void PressSprint();
-  public void PressJump();
-  public void ReleaseJump();
-  public void PressCrouch();
-  public void ReleaseCrouch();
+    public void OnPossessed(PlayerBrain brain);
+    public void OnUnpossessed();
+    public void SetMoveInput(Vector2 move);
+    public void SetAimInput(Vector2 aim, float mouseSensitivity);
+    public void PressPrimary();
+    public void PressSprint();
+    public void PressJump();
+    public void ReleaseJump();
+    public void PressCrouch();
+    public void ReleaseCrouch();
 
-  public Transform GetCameraTarget();
-  public bool IsDead { get; }
+    public Transform GetCameraTarget();
+    public bool IsDead { get; }
 }
 
 public class ControllableBody : MonoBehaviour, IControllableBody
 {
-  public bool IsDead => false;
+    public bool IsDead => false;
+    public EnemyBrain Brain;
+    public CameraLocation CameraLocation;
 
-  public CameraLocation CameraLocation;
-  public float walkSpeed = 8.0f;
-  public float jumpStrength = 8.0f;
-  public float gravity = -9.81f;
-  public bool bGravityEnabled = true;
+    public float playerWalkSpeed = 8.0f;
+    public float enemyWalkSpeed = 4.0f;
+    public float jumpStrength = 8.0f;
+    public float gravity = -9.81f;
+    public bool bGravityEnabled = true;
 
-  public LayerMask groundMask;
-  public float groundCheckDistance = 0.2f;
+    // don't change in editor
+    // sidenote wtf is happening with the indentation here
+    public float cameraYaw;
+    public float cameraPitch;
 
-  public Vector3 verticalVelocity;
-  private CharacterController bodyCharController;
+    public LayerMask groundMask;
+    public float groundCheckDistance = 0.2f;
 
-  public void BodyStart()
-  {
-    bodyCharController = GetComponent<CharacterController>();
-  }
+    public Vector3 verticalVelocity;
+    protected float walkSpeed;
+    private CharacterController bodyCharController;
 
-  public void BodyUpdate()
-  {
-    if (bGravityEnabled) GravityUpdate();
-  }
+    // Used as a switch to see if the enemybrain should control this body
+    private bool FreeThinker = true;
 
-  public void GravityUpdate()
-  {
-    bool Grounded = CheckIsGrounded();
-    if (!Grounded)
+    public void BodyStart()
     {
-      verticalVelocity.y += gravity * Time.deltaTime;
+        bodyCharController = GetComponent<CharacterController>();
+        walkSpeed = enemyWalkSpeed;
     }
-    bodyCharController.Move(verticalVelocity * Time.deltaTime);
-  }
 
-  public Vector3 GetMoveDirection(Vector2 move)
-  {
-    Vector3 forward = transform.forward;
-    Vector3 right = transform.right;
-    forward.y = 0f;
-    right.y = 0f;
-    forward = forward.normalized;
-    right = right.normalized;
-    Vector3 moveVector = (forward * move.y + right * move.x).normalized;
-    return moveVector;
-  }
+    public void BodyUpdate()
+    {
+        if (bGravityEnabled) GravityUpdate();
+        if (FreeThinker) Brain.BrainUpdate();
+    }
 
-  public bool CheckIsGrounded()
-  {
-    return Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundMask);
-  }
+    public void GravityUpdate()
+    {
+        bool Grounded = CheckIsGrounded();
+        if (!Grounded)
+        {
+            verticalVelocity.y += gravity * Time.deltaTime;
+        }
+        bodyCharController.Move(verticalVelocity * Time.deltaTime);
+    }
+
+    public Vector3 GetMoveDirection(Vector2 move)
+    {
+        Vector3 forward = transform.forward;
+        Vector3 right = transform.right;
+        forward.y = 0f;
+        right.y = 0f;
+        forward = forward.normalized;
+        right = right.normalized;
+        Vector3 moveVector = (forward * move.y + right * move.x).normalized;
+        return moveVector;
+    }
+
+    public bool CheckIsGrounded()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundMask);
+    }
 
     ///
     // Interface implementation ///
     ///
     virtual public void OnPossessed(PlayerBrain brain)
     {
-        print("on possessed called");
+        FreeThinker = false;
+        walkSpeed = playerWalkSpeed;
     }
 
     virtual public void OnUnpossessed()
     {
-        throw new System.NotImplementedException();
+        FreeThinker = true;
+        walkSpeed = enemyWalkSpeed;
     }
 
     virtual public void SetMoveInput(Vector2 move)
@@ -120,12 +135,12 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         throw new System.NotImplementedException();
     }
 
-    public void PressCrouch()
+    virtual public void PressCrouch()
     {
         throw new System.NotImplementedException();
     }
 
-    public void ReleaseCrouch()
+    virtual public void ReleaseCrouch()
     {
         throw new System.NotImplementedException();
     }
