@@ -3,21 +3,36 @@ using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
+  // Enemy type prefabs
   public GameObject genericPrefab;
   public GameObject dronePrefab;
   public GameObject brutePrefab;
 
+  // Spawn radius min and max
   public float minSpawnRadius = 10f;
   public float maxSpawnRadius = 20f;
 
+  // Spawn Rates
   public float initialSpawnTime = 8f;
-  public float minSpawnTime = 2f;
-  public float spawnRateIncrease = 0.02f;
+  public float minSpawnTime = 1f;
 
+  [Header("Difficulty Scaling")]
+  // Every 5 kills spawn rate increases
+  public int killsPerDifficultyIncrease = 5;
+  // How much the spawn time decreases for difficulty increase
+  public float spawnTimeDecreaseAmount = 0.5f;
+
+  [Header("Enemy Cap")]
   public int maxEnemies = 10;
+
+  // Spawn chances for each enemy type
+  public int genericSpawnChance = 5;
+  public int droneSpawnChance = 3;
+  public int bruteSpawnChance = 2;
 
   private float currentSpawnTime;
   private Transform playerTransform;
+  private int lastKillCount = 0;
 
   void Start()
   {
@@ -28,11 +43,26 @@ public class EnemySpawner : MonoBehaviour
     StartCoroutine(SpawnEnemies());
   }
 
-  // Gradually increases spawn rate over time down to the minimum
   void Update()
   {
-    currentSpawnTime -= spawnRateIncrease * Time.deltaTime;
+    // Check if kill count has increased and adjust difficulty
+    if (Score.Instance != null)
+    {
+      int currentKills = Score.Instance.GetScore();
+      if (currentKills >= lastKillCount + killsPerDifficultyIncrease)
+      {
+        IncreaseDifficulty();
+        lastKillCount = currentKills;
+      }
+    }
+  }
+
+  // Decreases spawn time each time kill threshold is reached
+  void IncreaseDifficulty()
+  {
+    currentSpawnTime -= spawnTimeDecreaseAmount;
     currentSpawnTime = Mathf.Max(currentSpawnTime, minSpawnTime);
+    Debug.Log("Difficulty increased! Spawn time: " + currentSpawnTime);
   }
 
   // Waits between spawns and checks enemy cap before spawning
@@ -49,7 +79,7 @@ public class EnemySpawner : MonoBehaviour
     }
   }
 
-  // Picks a random enemy type based on weighted chance and spawns it
+  // Picks a random enemy prefab based on spawn chances and spawns it
   void SpawnEnemy()
   {
     if (playerTransform == null) return;
@@ -59,30 +89,28 @@ public class EnemySpawner : MonoBehaviour
 
     if (prefabToSpawn != null)
     {
-      Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
+      GameObject spawnedEnemy = Instantiate(prefabToSpawn, spawnPosition, Quaternion.identity);
+
+      EnemyBrain brain = spawnedEnemy.GetComponent<EnemyBrain>();
+      if (brain != null)
+      {
+        brain.Player = FindFirstObjectByType<PlayerBrain>();
+      }
     }
   }
 
-  // Returns a prefab based on weighted probability: 50% Generic, 30% Drone, 20% Brute for now.
+  // Spawn chance random selection for enemy type
   GameObject PickEnemyPrefab()
   {
-    float roll = Random.Range(0f, 100f);
+    int totalSpawnChance = genericSpawnChance + droneSpawnChance + bruteSpawnChance;
+    int roll = Random.Range(0, totalSpawnChance);
 
-    if (roll < 50f)
-    {
-      return genericPrefab;
-    }
-    else if (roll < 80f)
-    {
-      return dronePrefab;
-    }
-    else
-    {
-      return brutePrefab;
-    }
+    if (roll < genericSpawnChance) return genericPrefab;
+    else if (roll < genericSpawnChance + droneSpawnChance) return dronePrefab;
+    else return brutePrefab;
   }
 
-  // Gets a random position in a ring around the player to spawn the enemy
+  // Gets a random position in a ring around the player
   Vector3 GetRandomPointAroundPlayer()
   {
     float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
