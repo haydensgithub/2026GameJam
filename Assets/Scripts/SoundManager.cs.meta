@@ -1,2 +1,25 @@
 fileFormatVersion: 2
 guid: 784501d190e084548a89a453025fee38
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - playerTakeDamage: {fileID: 8300000, guid: f967fdd6cb8b4144494e9d3f19a37f5f, type: 3}
+  - playerShoot: {fileID: 8300000, guid: 1a27f47f59242a74ca521bceb2b3522d, type: 3}
+  - playerDeath: {fileID: 8300000, guid: 4f20db5885ef0b24bbb222a95785e8fe, type: 3}
+  - enemyTakeDamage: {fileID: 8300000, guid: f967fdd6cb8b4144494e9d3f19a37f5f, type: 3}
+  - enemyShoot: {fileID: 8300000, guid: 1a27f47f59242a74ca521bceb2b3522d, type: 3}
+  - enemyShootRocket: {instanceID: 0}
+  - enemyShootBomb: {instanceID: 0}
+  - bombDestroy: {fileID: 8300000, guid: ae2e9974b80584c40b74897c88bcfa9c, type: 3}
+  - gemSpawn: {fileID: 8300000, guid: b20ef52ad7e13e24e934b56c4e946839, type: 3}
+  - gemPickup: {instanceID: 0}
+  - possess: {fileID: 8300000, guid: 3f97edb166fbb114796d6ba7d697d658, type: 3}
+  - cantPossess: {fileID: 8300000, guid: 6b5ad3b9863dc7043bb1abe83e39dc3a, type: 3}
+  - rain: {instanceID: 0}
+  - wind: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

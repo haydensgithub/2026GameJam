@@ -4,30 +4,30 @@ public class SoundManager : MonoBehaviour
 {
   public static SoundManager Instance;
 
-  // Player sounds
   public AudioClip playerTakeDamage;
   public AudioClip playerShoot;
+  public AudioClip playerDeath;
 
-  // Enemy sounds
   public AudioClip enemyTakeDamage;
   public AudioClip enemyShoot;
   public AudioClip enemyShootRocket;
   public AudioClip enemyShootBomb;
   public AudioClip bombDestroy;
 
-  // Gem sounds
-  public AudioClip gemSpawn;
-  public AudioClip gemPickup;
+  public AudioClip[] gemSpawnSounds;
+  public AudioClip[] gemPickupSounds;
 
-  // Possess sounds
+  public AudioClip genericSecondary;
+  public AudioClip droneSecondary;
+  public AudioClip bruteSecondary;
+
   public AudioClip possess;
   public AudioClip cantPossess;
 
-  // Ambient sounds
   public AudioClip rain;
   public AudioClip wind;
 
-  private AudioSource audioSource;
+  private Camera mainCamera;
 
   void Awake()
   {
@@ -37,32 +37,24 @@ public class SoundManager : MonoBehaviour
 
   void Start()
   {
-    audioSource = GetComponent<AudioSource>();
-
-    // Start ambient sounds on loop
+    mainCamera = Camera.main;
     PlayAmbientLoop(rain);
     PlayAmbientLoop(wind);
   }
 
-  // Non-positional sound
   private void PlaySound(AudioClip clip)
   {
-    if (clip != null && audioSource != null)
-    {
-      audioSource.PlayOneShot(clip);
-    }
+    if (clip == null) return;
+    Vector3 position = mainCamera != null ? mainCamera.transform.position : Vector3.zero;
+    AudioSource.PlayClipAtPoint(clip, position);
   }
 
-  // Positional sound at world position
   private void PlaySoundAtPosition(AudioClip clip, Vector3 position)
   {
-    if (clip != null)
-    {
-      AudioSource.PlayClipAtPoint(clip, position);
-    }
+    if (clip == null) return;
+    AudioSource.PlayClipAtPoint(clip, position);
   }
 
-  // Starts a looping ambient sound
   private void PlayAmbientLoop(AudioClip clip)
   {
     if (clip == null) return;
@@ -83,6 +75,11 @@ public class SoundManager : MonoBehaviour
   public void PlayPlayerShoot()
   {
     PlaySound(playerShoot);
+  }
+
+  public void PlayPlayerDeath()
+  {
+    PlaySound(playerDeath);
   }
 
   public void PlayEnemyTakeDamage(Vector3 position)
@@ -112,12 +109,31 @@ public class SoundManager : MonoBehaviour
 
   public void PlayGemSpawn()
   {
-    PlaySound(gemSpawn);
+    if (gemSpawnSounds == null || gemSpawnSounds.Length == 0) return;
+    AudioClip randomClip = gemSpawnSounds[Random.Range(0, gemSpawnSounds.Length)];
+    PlaySound(randomClip);
   }
 
   public void PlayGemPickup()
   {
-    PlaySound(gemPickup);
+    if (gemPickupSounds == null || gemPickupSounds.Length == 0) return;
+    AudioClip randomClip = gemPickupSounds[Random.Range(0, gemPickupSounds.Length)];
+    PlaySound(randomClip);
+  }
+
+  public void PlayGenericSecondary()
+  {
+    PlaySound(genericSecondary);
+  }
+
+  public void PlayDroneSecondary(Vector3 position)
+  {
+    PlaySoundAtPosition(droneSecondary, position);
+  }
+
+  public void PlayBruteSecondary()
+  {
+    PlaySound(bruteSecondary);
   }
 
   public void PlayPossess()
