@@ -105,10 +105,13 @@ public class PlayerBrain : MonoBehaviour
             if (body == currentBody)
                 continue;
 
+            SoundManager.Instance.PlayPossess();
             PossessBody(body);
             return;
         }
+        SoundManager.Instance.PlayCantPossess();
     }
+
     void PossessBody(ControllableBody Newbody)
     {
         if (Newbody == null) return;

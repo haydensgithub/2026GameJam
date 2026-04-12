@@ -22,6 +22,9 @@ public class Drone : ControllableBody, IControllableBody
     private CharacterController charController;
     private ShootingComponent shootingComponent;
 
+    private AudioSource audioSource;
+    public AudioClip humClip;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,6 +33,11 @@ public class Drone : ControllableBody, IControllableBody
         charController = GetComponent<CharacterController>();
         shootingComponent = GetComponent<ShootingComponent>();
         RammingSpeed = RammingDistance / RammingTime;
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.spatialBlend = 1f;
+        audioSource.clip = humClip;
+        audioSource.loop = true;
+        audioSource.Play();
     }
 
     // Update is called once per frame
@@ -119,11 +127,13 @@ public class Drone : ControllableBody, IControllableBody
     {
         base.OnPossessed(brain);
         verticalVelocity = new Vector3(0, 0, 0);
+        if (audioSource != null) audioSource.Stop();
     }
 
     public override void OnUnpossessed()
     {
         base.OnUnpossessed();
+        if (audioSource != null) audioSource.Play();
     }
     public override void PressPrimary()
     {
