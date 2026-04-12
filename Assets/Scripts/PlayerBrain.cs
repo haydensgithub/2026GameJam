@@ -157,6 +157,8 @@ public class PlayerBrain : MonoBehaviour
     UpdateScore(0);
     UpdateTime(0);
     DecayTimer = DecayInterval;
+    startBody.cuurentSecondaryCharges = startBody.maxSecondaryCharges;
+    UpdateSecondaries();
   }
 
   Vector2 GetBrainLook()
