@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 7463788498556812501}
   - component: {fileID: 7641308183656266290}
   - component: {fileID: 66324868334489473}
+  - component: {fileID: 3122585489255845911}
+  - component: {fileID: 8714998429406456641}
   m_Layer: 0
   m_Name: BlueGem
   m_TagString: Untagged
@@ -147,6 +149,44 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3122585489255845911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639783622978740128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc4938dca0029c44185cb7c9597e7c74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gem
+  scoreValue: 5
+  magnetizeRadius: 10
+  magnetizeSpeed: 8
+  restDuration: 1
+  lifetime: 10
+--- !u!135 &8714998429406456641
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639783622978740128}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.23487072
+  m_Center: {x: 0.059002012, y: 0.14564992, z: 0.11532295}
 --- !u!43 &8255663765556151000
 Mesh:
   m_ObjectHideFlags: 0

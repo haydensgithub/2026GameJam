@@ -133,7 +133,7 @@ public class Brute : ControllableBody, IControllableBody
 
     protected override void Die()
     {
-        Score.Instance.OnGenericKilled();
+        Gem.SpawnGem(gemPrefab, transform.position, 100);
         base.Die();
-    }
+  }
 }

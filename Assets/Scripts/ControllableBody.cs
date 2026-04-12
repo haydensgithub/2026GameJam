@@ -18,7 +18,7 @@ public interface IControllableBody
     public void PressCrouch();
     public void ReleaseCrouch();
 
-    public Transform GetCameraTarget();
+  public Transform GetCameraTarget();
     public bool IsDead { get; }
 }
 
@@ -60,7 +60,10 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     // Used as a switch to see if the enemybrain should control this body
     public bool FreeThinker = true;
 
-    public void BodyStart()
+    // Gem for credit system
+    public GameObject gemPrefab;
+
+  public void BodyStart()
     {
         bodyCharController = GetComponent<CharacterController>();
         walkSpeed = enemyWalkSpeed;
