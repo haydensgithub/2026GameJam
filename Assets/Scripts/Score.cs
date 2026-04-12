@@ -45,4 +45,12 @@ public class Score : MonoBehaviour
   {
     return totalKills;
   }
+
+  public void ResetScore()
+  {
+    currentScore = 0;
+    totalKills = 0;
+    if (playerBrain != null) playerBrain.UpdateScore(0);
+  }
 }
+
