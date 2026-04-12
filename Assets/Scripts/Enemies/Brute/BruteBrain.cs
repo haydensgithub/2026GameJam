@@ -54,7 +54,7 @@ public class BruteBrain : EnemyBrain
             Vector3 direction = (Player.currentBody.transform.position - shootingComponent.firePoint.transform.position).normalized;
             Quaternion aimRotation = Quaternion.LookRotation(direction);
             aimRotation *= Quaternion.Euler(-45f, 0f, 0f);
-            shootingComponent.ShootBomb(true, aimRotation);
+            shootingComponent.ShootBomb(true, aimRotation, gameObject);
             ShootTimer = ShootCooldown;
         }
     }
