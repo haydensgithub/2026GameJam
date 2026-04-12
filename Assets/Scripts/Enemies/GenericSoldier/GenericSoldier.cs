@@ -124,6 +124,7 @@ public class GenericSoldier : ControllableBody, IControllableBody
     {
         if (cuurentSecondaryCharges <= 0) return;
         if (shootingComponent != null) shootingComponent.ShootRocket(playerBrain.myCamera.transform.rotation);
+        SoundManager.Instance.PlayGenericSecondary();
         cuurentSecondaryCharges--;
         if(playerBrain) playerBrain.UpdateSecondaries();
     }
