@@ -4955,51 +4955,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
---- !u!1 &171648748
-GameObject:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 171648750}
-  - component: {fileID: 171648749}
-  m_Layer: 0
-  m_Name: ef306c3b-2510-4ff0-b82a-ab69bd0817f9
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &171648749
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 171648748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -521311792, guid: 355474d781e5561489e3595e39866770, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Tripolygon.UModelerX.Runtime.dll::Tripolygon.UModelerX.Runtime.UModelerXCurveCache
-  items: []
---- !u!4 &171648750
-Transform:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 171648748}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &173890330
 GameObject:
   m_ObjectHideFlags: 0
@@ -10300,12 +10255,19 @@ MonoBehaviour:
   enemyShootRocket: {fileID: 8300000, guid: ed1bb60421e8fa444861088485935516, type: 3}
   enemyShootBomb: {fileID: 8300000, guid: ed1bb60421e8fa444861088485935516, type: 3}
   bombDestroy: {fileID: 8300000, guid: ae2e9974b80584c40b74897c88bcfa9c, type: 3}
-  gemSpawn: {fileID: 8300000, guid: b20ef52ad7e13e24e934b56c4e946839, type: 3}
-  gemPickup: {fileID: 0}
+  gemSpawnSounds: []
+  gemPickupSounds:
+  - {fileID: 8300000, guid: 9574c2319b2f12b449419a497efb16b8, type: 3}
+  - {fileID: 8300000, guid: 9b40e80f6886c2e4695d8faa1c79f2d3, type: 3}
+  - {fileID: 8300000, guid: 0b94437202464934e81ee8e359334daa, type: 3}
+  genericSecondary: {fileID: 0}
+  droneSecondary: {fileID: 0}
+  bruteSecondary: {fileID: 0}
   possess: {fileID: 8300000, guid: 3f97edb166fbb114796d6ba7d697d658, type: 3}
   cantPossess: {fileID: 8300000, guid: 6b5ad3b9863dc7043bb1abe83e39dc3a, type: 3}
   rain: {fileID: 8300000, guid: 80996ae9b33228646b0af870fff1a768, type: 3}
   wind: {fileID: 8300000, guid: ab7e5c5f070cca14dbdde9d4f1b0b660, type: 3}
+  mainCamera: {fileID: 754610130}
 --- !u!4 &951869607
 Transform:
   m_ObjectHideFlags: 0
@@ -15481,96 +15443,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2632295689404062219, guid: 26327102d554a8a498b84525f0f1d853, type: 3}
   m_PrefabInstance: {fileID: 8598843022295060338}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1832325532
-GameObject:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1832325534}
-  - component: {fileID: 1832325533}
-  m_Layer: 0
-  m_Name: 3a8c73cf-a159-4c71-972d-0a180cd61d6d
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1832325533
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1832325532}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -521311792, guid: 355474d781e5561489e3595e39866770, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Tripolygon.UModelerX.Runtime.dll::Tripolygon.UModelerX.Runtime.UModelerXCurveCache
-  items: []
---- !u!4 &1832325534
-Transform:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1832325532}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1938815268
-GameObject:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1938815270}
-  - component: {fileID: 1938815269}
-  m_Layer: 0
-  m_Name: aa6cba44-7d10-4b58-9148-e0d38d6c6322
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1938815269
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1938815268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -521311792, guid: 355474d781e5561489e3595e39866770, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Tripolygon.UModelerX.Runtime.dll::Tripolygon.UModelerX.Runtime.UModelerXCurveCache
-  items: []
---- !u!4 &1938815270
-Transform:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1938815268}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1972300454
 GameObject:
   m_ObjectHideFlags: 0
@@ -20610,6 +20482,3 @@ SceneRoots:
   - {fileID: 2054014372}
   - {fileID: 53839065}
   - {fileID: 951869607}
-  - {fileID: 171648750}
-  - {fileID: 1832325534}
-  - {fileID: 1938815270}

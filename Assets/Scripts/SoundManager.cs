@@ -27,7 +27,7 @@ public class SoundManager : MonoBehaviour
   public AudioClip rain;
   public AudioClip wind;
 
-  private Camera mainCamera;
+  public Camera mainCamera;
 
   void Awake()
   {
