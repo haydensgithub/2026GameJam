@@ -127,7 +127,7 @@ public class Brute : ControllableBody, IControllableBody
     public override void PressSecondary()
     {
         if (cuurentSecondaryCharges <= 0) return;
-
+        SoundManager.Instance.PlayBruteSecondary();
         Health += 2;
         Health = Mathf.Min(Health, MaxHealth);
 

@@ -155,7 +155,7 @@ public class Drone : ControllableBody, IControllableBody
     public override void PressSecondary()
     {
         if (cuurentSecondaryCharges <= 0) return;
-
+        SoundManager.Instance.PlayDroneSecondary(transform.position);
         IsRamming = true;
         RammingDirection = transform.forward;
         RammingTimeRemaining = RammingTime;
