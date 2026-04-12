@@ -21,6 +21,12 @@ public class RestartManager : MonoBehaviour
       Destroy(gem);
     }
 
+    GameObject[] projectiles = GameObject.FindGameObjectsWithTag("Projectile");
+    foreach (GameObject projectile in projectiles)
+    {
+      Destroy(projectile);
+    }
+
     playerStartBody.transform.position = playerSpawnPoint.position;
 
     if (Score.Instance != null)
