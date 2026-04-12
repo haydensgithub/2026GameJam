@@ -57,7 +57,6 @@ public class EnemySpawner : MonoBehaviour
                 IncreaseDifficulty();
                 lastKillCount += killsPerDifficultyIncrease;
             }
-            print(currentSpawnTime);
         }
     }
 

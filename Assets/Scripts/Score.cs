@@ -4,6 +4,10 @@ public class Score : MonoBehaviour
 {
     // Singleton so any script can access it easily
     public static Score Instance;
+    public PlayerBrain player;
+
+    private float secondTimer;
+    private int timeElapsed;
 
     private int currentScore = 0;
     private int currentKills = 0;
@@ -17,6 +21,17 @@ public class Score : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+    }
+
+    private void Update()
+    {
+        secondTimer += Time.deltaTime;
+        if(secondTimer >= 1)
+        {
+            timeElapsed++;
+            secondTimer = 0;
+            if (player) player.UpdateTime(timeElapsed);
+        }
     }
 
     // Called when a generic enemy is killed
@@ -44,7 +59,7 @@ public class Score : MonoBehaviour
     private void AddScore(int points)
     {
         currentScore += points;
-        Debug.Log("Score: " + currentScore);
+        if (player) player.UpdateScore(currentScore);
     }
 
     // Returns current score for UI to read later

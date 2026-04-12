@@ -3,6 +3,18 @@ using UnityEngine.UIElements;
 
 public class GenericSoldier : ControllableBody, IControllableBody
 {
+    // Dash stuff
+    public float DashDistance;
+    public float DashTime;
+    public float DashCooldown;
+
+    private float DashTimer;
+    private float DashSpeed;
+    private bool CanDash;
+    private bool IsDashing;
+    private float DashTimeRemaining;
+    private Vector3 DashDirection;
+    
     private CharacterController charController;
     private ShootingComponent shootingComponent;
 
@@ -17,12 +29,31 @@ public class GenericSoldier : ControllableBody, IControllableBody
     void Start()
     {
         BodyStart();
+        DashSpeed = DashDistance / DashTime;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         BodyUpdate();
+        if (!CanDash)
+        {
+            DashCooldown -= Time.deltaTime;
+            if(DashCooldown <= 0)
+            {
+                CanDash = true;
+                DashCooldown = 0;
+            }
+        }
+        if (IsDashing)
+        {
+            transform.position += DashDirection * DashSpeed * Time.deltaTime;
+            DashTimeRemaining -= Time.deltaTime;
+            if(DashTimeRemaining <= 0)
+            {
+                IsDashing = false;
+            }
+        }
     }
 
 
@@ -70,6 +101,25 @@ public class GenericSoldier : ControllableBody, IControllableBody
     {
         
         if (shootingComponent != null) shootingComponent.TryShoot(false, playerBrain.myCamera.transform.rotation);
+    }
+
+    public override void PressSecondary()
+    {
+        if (cuurentSecondaryCharges <= 0) return;
+        if (shootingComponent != null) shootingComponent.ShootRocket(playerBrain.myCamera.transform.rotation);
+        cuurentSecondaryCharges--;
+        if(playerBrain) playerBrain.UpdateSecondaries();
+    }
+
+    public override void PressSprint(Vector2 Move)
+    {
+        if (CanDash)
+        {
+            DashDirection = GetMoveDirection(Move);
+            IsDashing = true;
+            DashTimeRemaining = DashTime;
+            CanDash = false;
+        }
     }
 
     protected override void Die()

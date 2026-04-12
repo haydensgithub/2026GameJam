@@ -198,6 +198,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &251775791
+GameObject:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 251775793}
+  - component: {fileID: 251775792}
+  m_Layer: 0
+  m_Name: 679eb2ff-da79-4446-ace1-33dd0b56ec09
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &251775792
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251775791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -521311792, guid: 355474d781e5561489e3595e39866770, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tripolygon.UModelerX.Runtime.dll::Tripolygon.UModelerX.Runtime.UModelerXCurveCache
+  items: []
+--- !u!4 &251775793
+Transform:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251775791}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &421946380
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,6 +403,10 @@ PrefabInstance:
       propertyPath: LossPanel
       value: 
       objectReference: {fileID: 1751471453}
+    - target: {fileID: 6859865400569152152, guid: ff6766543d23f4c48ae004268c52c8b0, type: 3}
+      propertyPath: FinalScore
+      value: 
+      objectReference: {fileID: 1214847867}
     - target: {fileID: 6859865400569152152, guid: ff6766543d23f4c48ae004268c52c8b0, type: 3}
       propertyPath: possessRange
       value: 4
@@ -538,6 +587,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1214847867 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7133757716238996484, guid: 26327102d554a8a498b84525f0f1d853, type: 3}
+  m_PrefabInstance: {fileID: 8598843022295060338}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1364376286
 GameObject:
   m_ObjectHideFlags: 0
@@ -573,7 +633,7 @@ BoxCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
@@ -646,6 +706,51 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.59462, y: -1.2, z: -0.8068}
   m_LocalScale: {x: 65.8583, y: 1, z: 62.321438}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1442933889
+GameObject:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1442933891}
+  - component: {fileID: 1442933890}
+  m_Layer: 0
+  m_Name: 2dd05b37-efa4-4b01-88b9-43bf12d106cf
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1442933890
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1442933889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -521311792, guid: 355474d781e5561489e3595e39866770, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tripolygon.UModelerX.Runtime.dll::Tripolygon.UModelerX.Runtime.UModelerXCurveCache
+  items: []
+--- !u!4 &1442933891
+Transform:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1442933889}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -828,13 +933,13 @@ MonoBehaviour:
   playerBrain: {fileID: 2094566953}
   minSpawnRadius: 10
   maxSpawnRadius: 20
-  initialSpawnTime: 4
+  initialSpawnTime: 3
   minSpawnTime: 0.25
-  killsPerDifficultyIncrease: 2
-  spawnTimeDecreaseAmount: 0.5
+  killsPerDifficultyIncrease: 1
+  spawnTimeDecreaseAmount: 0.15
   maxEnemies: 20
   genericSpawnChance: 5
-  droneSpawnChance: 3
+  droneSpawnChance: 5
   bruteSpawnChance: 0
 --- !u!4 &1972300456
 Transform:
@@ -863,6 +968,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 263b89f9916328142ab26d8ebdd78785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Score
+  player: {fileID: 2094566953}
   genericKillPoints: 10
   droneKillPoints: 15
   bruteKillPoints: 25
@@ -994,3 +1100,5 @@ SceneRoots:
   - {fileID: 8598843022295060338}
   - {fileID: 173890333}
   - {fileID: 1972300456}
+  - {fileID: 251775793}
+  - {fileID: 1442933891}

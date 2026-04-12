@@ -1,10 +1,15 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class ShootingComponent : MonoBehaviour
 {
     public GameObject enemyProjectilePrefab;
     public GameObject playerProjectilePrefab;
+    public GameObject rocketPrefab;
+    public GameObject bombPrefab;
     public Transform firePoint;
+    public Transform playerFirePoint;
     public float cooldown = 0.3f;
     public float projectileSpeed = 20f;
     public string targetTag;
@@ -32,8 +37,11 @@ public class ShootingComponent : MonoBehaviour
             return;
         }
         GameObject proj;
-        if (EnemyShoot) proj = Instantiate(enemyProjectilePrefab, firePoint.position, SpecialRotation);
-        else proj = Instantiate(playerProjectilePrefab, firePoint.position, SpecialRotation);
+        Vector3 position;
+        if (EnemyShoot) position = firePoint.position;
+        else position = playerFirePoint.position;
+        if (EnemyShoot) proj = Instantiate(enemyProjectilePrefab, position, SpecialRotation);
+        else proj = Instantiate(playerProjectilePrefab, position, SpecialRotation);
         Projectile projectile = proj.GetComponent<Projectile>();
 
         if (projectile != null)
@@ -41,9 +49,47 @@ public class ShootingComponent : MonoBehaviour
             projectile.speed = projectileSpeed;
             projectile.Initialize(targetTag);
         }
-        else
+    }
+
+    public void ShootRocket(Quaternion SpecialRotation)
+    {
+        if (rocketPrefab == null || firePoint == null)
         {
-            print("blah blah");
+            Debug.Log("ShootingComponent on " + gameObject.name + " is missing projectile or firepoint!");
+            return;
         }
+        GameObject proj;
+        Vector3 position = playerFirePoint.position;
+        proj = Instantiate(rocketPrefab, position, SpecialRotation);
+        Projectile projectile = proj.GetComponent<Projectile>();
+
+        if (projectile != null)
+        {
+            projectile.speed = projectileSpeed;
+            projectile.Initialize(targetTag);
+        }
+    }
+
+    public void ShootBomb(bool EnemyShoot, Quaternion SpecialRotation)
+    {
+        if (rocketPrefab == null || firePoint == null)
+        {
+            return;
+        }
+
+        GameObject proj;
+        Vector3 position;
+        if (EnemyShoot) position = firePoint.position;
+        else position = playerFirePoint.position;
+        if (EnemyShoot) proj = Instantiate(bombPrefab, position, SpecialRotation);
+        else proj = Instantiate(bombPrefab, position, SpecialRotation);
+        Projectile projectile = proj.GetComponent<Projectile>();
+
+        if (projectile != null)
+        {
+            projectile.speed = projectileSpeed;
+            projectile.Initialize(targetTag);
+        }
+
     }
 }

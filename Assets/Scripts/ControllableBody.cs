@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
@@ -9,7 +10,9 @@ public interface IControllableBody
     public void SetMoveInput(Vector2 move);
     public void SetAimInput(Vector2 aim, float mouseSensitivity);
     public void PressPrimary();
-    public void PressSprint();
+    public void PressSecondary();
+    public void PressSprint(Vector2 move);
+    public void ReleaseSprint();
     public void PressJump();
     public void ReleaseJump();
     public void PressCrouch();
@@ -24,9 +27,13 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     public bool IsDead => false;
     public EnemyBrain Brain;
     public CameraLocation CameraLocation;
+    public SkinnedMeshRenderer SkinnedMesh;
+    public List<MeshRenderer> Meshes = new List<MeshRenderer>();
 
     public int MaxHealth = 4;
-    private int Health = 4;
+    public int Health = 4;
+    public int maxSecondaryCharges;
+    public int cuurentSecondaryCharges;
     public float playerWalkSpeed = 8.0f;
     public float enemyWalkSpeed = 4.0f;
     public float jumpStrength = 8.0f;
@@ -42,6 +49,10 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     public float groundCheckDistance = 0.2f;
 
     public Vector3 verticalVelocity;
+    public Vector3 launchVelocity;
+    public float launchStrength = 10f;
+    public float launchUpwardVelocity = 6f;
+    public float launchDrag = 20f;
     protected float walkSpeed;
     private CharacterController bodyCharController;
     protected PlayerBrain playerBrain;
@@ -54,6 +65,7 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         bodyCharController = GetComponent<CharacterController>();
         walkSpeed = enemyWalkSpeed;
         Health = MaxHealth;
+        cuurentSecondaryCharges = maxSecondaryCharges;
     }
 
     public void BodyUpdate()
@@ -64,16 +76,29 @@ public class ControllableBody : MonoBehaviour, IControllableBody
 
     public void GravityUpdate()
     {
-        bool Grounded = CheckIsGrounded();
-        if(bGravityEnabled && !Grounded) verticalVelocity.y += gravity * Time.deltaTime;
-        bodyCharController.Move(verticalVelocity * Time.deltaTime);
+        bool grounded = CheckIsGrounded();
+
+        if (grounded && verticalVelocity.y < 0f)
+        {
+            verticalVelocity.y = -2f;
+        }
+
+        if (bGravityEnabled)
+        {
+            verticalVelocity.y += gravity * Time.deltaTime;
+        }
+
+        launchVelocity = Vector3.MoveTowards(launchVelocity, Vector3.zero, launchDrag * Time.deltaTime);
+
+        Vector3 totalVelocity = launchVelocity + verticalVelocity;
+        bodyCharController.Move(totalVelocity * Time.deltaTime);
     }
 
     public void TryHitBody(int Damage)
     {
         Health -= Damage;
-
         if (Health <= 0) Die();
+        if (playerBrain) playerBrain.UpdateHealth();
     }
 
     virtual protected void Die()
@@ -81,6 +106,27 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         if (FreeThinker) Destroy(gameObject);
         else if (playerBrain) playerBrain.LoseGame();
     }
+
+    public void LaunchBody(Vector3 launchVector)
+    {
+        if (launchVector.sqrMagnitude < 0.0001f) return;
+
+        Vector3 flatLaunch = launchVector;
+        flatLaunch.y = 0f;
+
+        if (flatLaunch.sqrMagnitude > 0.0001f)
+        {
+            flatLaunch.Normalize();
+            launchVelocity += flatLaunch * launchStrength;
+        }
+
+        if (verticalVelocity.y < launchUpwardVelocity)
+        {
+            verticalVelocity.y = launchUpwardVelocity;
+        }
+    }
+
+
 
     public Vector3 GetMoveDirection(Vector2 move)
     {
@@ -99,6 +145,12 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         return Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundMask);
     }
 
+    public bool IsPossessed()
+    {
+        if (playerBrain) return true;
+        return false;
+    }
+
     ///
     // Interface implementation ///
     ///
@@ -107,6 +159,11 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         FreeThinker = false;
         walkSpeed = playerWalkSpeed;
         playerBrain = brain;
+        foreach(MeshRenderer Mesh in Meshes)
+        {
+            Mesh.enabled = false;
+        }
+        if(SkinnedMesh) SkinnedMesh.enabled = false;
     }
 
     virtual public void OnUnpossessed()
@@ -114,6 +171,11 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         FreeThinker = true;
         walkSpeed = enemyWalkSpeed;
         playerBrain = null;
+        foreach (MeshRenderer Mesh in Meshes)
+        {
+            Mesh.enabled = true;
+        }
+        if (SkinnedMesh) SkinnedMesh.enabled = true;
     }
 
     virtual public void SetMoveInput(Vector2 move)
@@ -131,12 +193,22 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         throw new System.NotImplementedException();
     }
 
+    virtual public void PressSecondary()
+    {
+        throw new System.NotImplementedException();
+    }
+
     public Transform GetCameraTarget()
     {
         throw new System.NotImplementedException();
     }
 
-    public void PressSprint()
+    virtual public void PressSprint(Vector2 Move)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    virtual public void ReleaseSprint()
     {
         throw new System.NotImplementedException();
     }

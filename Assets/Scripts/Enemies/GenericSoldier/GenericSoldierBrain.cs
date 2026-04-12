@@ -6,6 +6,8 @@ public class GenericSoldierBrain : EnemyBrain
     public float ScaredRange = 3;
 
     public float ShootCooldown = 1;
+
+    public Animator animator;
     private float ShootTimer;
     private ShootingComponent shootingComponent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,9 +30,22 @@ public class GenericSoldierBrain : EnemyBrain
         base.BrainUpdate();
 
         // Movement
-        if (DistanceToPlayer() > ShootingRange) WalkToPlayer();
-        else if (DistanceToPlayer() < ScaredRange) RunFromPlayer();
-        else LookAtPlayer();
+        if (DistanceToPlayer() > ShootingRange)
+        {
+            animator.SetInteger("AnimState", 1);
+            WalkToPlayer();
+        }
+        else if (DistanceToPlayer() < ScaredRange)
+        {
+            animator.SetInteger("AnimState", 2);
+            RunFromPlayer();
+        }
+        else
+        {
+            animator.SetInteger("AnimState", 0);
+            
+            LookAtPlayer();
+        }
 
         // Shooting
         ShootTimer -= Time.deltaTime;
