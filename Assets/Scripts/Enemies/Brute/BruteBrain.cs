@@ -27,23 +27,23 @@ public class BruteBrain : EnemyBrain
 
     public override void BrainUpdate()
     {
+        print("brute brain update");
         base.BrainUpdate();
 
         // Movement
         if (DistanceToPlayer() > ShootingRange)
         {
-            animator.SetInteger("AnimState", 1);
+            if(animator) animator.SetInteger("AnimState", 1);
             WalkToPlayer();
         }
         else if (DistanceToPlayer() < ScaredRange)
         {
-            animator.SetInteger("AnimState", 2);
+            if (animator) animator.SetInteger("AnimState", 2);
             RunFromPlayer();
         }
         else
         {
-            animator.SetInteger("AnimState", 0);
-            
+            if (animator) animator.SetInteger("AnimState", 0);
             LookAtPlayer();
         }
 
@@ -53,7 +53,8 @@ public class BruteBrain : EnemyBrain
         {
             Vector3 direction = (Player.currentBody.transform.position - shootingComponent.firePoint.transform.position).normalized;
             Quaternion aimRotation = Quaternion.LookRotation(direction);
-            shootingComponent.TryShoot(true, aimRotation);
+            aimRotation *= Quaternion.Euler(-45f, 0f, 0f);
+            shootingComponent.ShootBomb(true, aimRotation);
             ShootTimer = ShootCooldown;
         }
     }

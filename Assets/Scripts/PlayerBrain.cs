@@ -8,6 +8,12 @@ public class PlayerBrain : MonoBehaviour
     public CameraFollowTarget cameraTarget;
     public float mouseSensitivity = 1;
     public float possessRange = 100;
+
+    public float DecayInterval = 4;
+    public DecayBar decayBar;
+
+    private float DecayTimer;
+
     public LayerMask possessLayer;
     public GameObject LossPanel;
     public TMP_Text FinalScore;
@@ -36,6 +42,8 @@ public class PlayerBrain : MonoBehaviour
         UpdateScore(0);
         UpdateTime(0);
         Time.timeScale = 1;
+
+        DecayTimer = DecayInterval;
     }
 
     // Update is called once per frame
@@ -64,6 +72,18 @@ public class PlayerBrain : MonoBehaviour
         {
             if (currentBody != null) currentBody.PressPrimary();
         }
+
+        DecayTimer -= Time.deltaTime;
+        if(DecayTimer <= 0)
+        {
+            if (currentBody)
+            {
+                currentBody.TryHitBody(1);
+                UpdateHealth();
+                DecayTimer = DecayInterval;
+            }
+        }
+        if (decayBar) decayBar.UpdateBar(DecayTimer, DecayInterval);
     }
 
     // Gameplay actions
@@ -104,6 +124,7 @@ public class PlayerBrain : MonoBehaviour
 
         UpdateHealth();
         UpdateSecondaries();
+        DecayTimer = DecayInterval;
     }
 
     public void UpdateHealth()

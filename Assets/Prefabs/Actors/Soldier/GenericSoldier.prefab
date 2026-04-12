@@ -76,8 +76,8 @@ MonoBehaviour:
   launchUpwardVelocity: 6
   launchDrag: 20
   FreeThinker: 1
-  DashDistance: 2
-  DashTime: 0.2
+  DashDistance: 4
+  DashTime: 0.15
   DashCooldown: 2
 --- !u!143 &6195167002301130561
 CharacterController:
@@ -141,6 +141,7 @@ MonoBehaviour:
   enemyProjectilePrefab: {fileID: 6519088087535361701, guid: 26112d82cc977cc42bb48df741ccf292, type: 3}
   playerProjectilePrefab: {fileID: 6519088087535361701, guid: 2cab982489065d6499869fb33e3ade2c, type: 3}
   rocketPrefab: {fileID: 6519088087535361701, guid: a1633b4db60879940ba0f0ec65532fc7, type: 3}
+  bombPrefab: {fileID: 0}
   firePoint: {fileID: 7366678240908549061}
   playerFirePoint: {fileID: 562473497385569979}
   cooldown: 0.3

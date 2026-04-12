@@ -8,6 +8,9 @@ public class Brute : ControllableBody, IControllableBody
     public float DashTime;
     public float DashCooldown;
 
+    public float ShootInterval;
+    private float ShootCooldown;
+
     private float DashTimer;
     private float DashSpeed;
     private bool CanDash;
@@ -54,6 +57,7 @@ public class Brute : ControllableBody, IControllableBody
                 IsDashing = false;
             }
         }
+        ShootCooldown -= Time.deltaTime;
     }
 
 
@@ -98,14 +102,19 @@ public class Brute : ControllableBody, IControllableBody
     }
     public override void PressPrimary()
     {
-        if (shootingComponent != null) shootingComponent.TryShoot(false, playerBrain.myCamera.transform.rotation);
+        if (ShootCooldown > 0) return;
+        if (shootingComponent != null) shootingComponent.ShootBomb(false, playerBrain.myCamera.transform.rotation);
+        ShootCooldown = ShootInterval;
     }
 
     public override void PressSecondary()
     {
         if (cuurentSecondaryCharges <= 0) return;
-        
 
+        Health += 2;
+        Health = Mathf.Min(Health, MaxHealth);
+
+        if (playerBrain) playerBrain.UpdateHealth();
 
         cuurentSecondaryCharges--;
         if(playerBrain) playerBrain.UpdateSecondaries();
