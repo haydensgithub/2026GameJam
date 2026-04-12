@@ -174,6 +174,7 @@ public class Drone : ControllableBody, IControllableBody
 
     override protected void Die()
     {
+        Score.Instance.RegisterKill();
         Gem.SpawnGem(gemPrefab, transform.position, 70);
         base.Die();
   }
