@@ -2,74 +2,39 @@ using UnityEngine;
 
 public class Score : MonoBehaviour
 {
-    // Singleton so any script can access it easily
-    public static Score Instance;
-    public PlayerBrain player;
+  public static Score Instance;
 
-    private float secondTimer;
-    private int timeElapsed;
+  private int currentScore = 0;
+  private PlayerBrain playerBrain;
 
-    private int currentScore = 0;
-    private int currentKills = 0;
+  void Awake()
+  {
+    if (Instance == null) Instance = this;
+    else Destroy(gameObject);
+  }
 
-    // Points awarded per enemy type
-    public int genericKillPoints = 10;
-    public int droneKillPoints = 15;
-    public int bruteKillPoints = 25;
+  void Start()
+  {
+    playerBrain = FindFirstObjectByType<PlayerBrain>();
+  }
 
-    void Awake()
-    {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
-    }
+  // Adds points to the score and updates the UI
+  public void AddScore(int amount)
+  {
+    currentScore += amount;
+    Debug.Log("Score: " + currentScore);
+    if (playerBrain != null) playerBrain.UpdateScore(currentScore);
+  }
 
-    private void Update()
-    {
-        secondTimer += Time.deltaTime;
-        if(secondTimer >= 1)
-        {
-            timeElapsed++;
-            secondTimer = 0;
-            if (player) player.UpdateTime(timeElapsed);
-        }
-    }
+  // Returns current score for UI
+  public int GetScore()
+  {
+    return currentScore;
+  }
 
-    // Called when a generic enemy is killed
-    public void OnGenericKilled()
-    {
-        AddScore(genericKillPoints);
-        currentKills++;
-    }
-
-    // Called when a drone enemy is killed
-    public void OnDroneKilled()
-    {
-        AddScore(droneKillPoints);
-        currentKills++;
-    }
-
-    // Called when a brute enemy is killed
-    public void OnBruteKilled()
-    {
-        AddScore(bruteKillPoints);
-        currentKills++;
-    }
-
-    // Adds points and logs current score
-    private void AddScore(int points)
-    {
-        currentScore += points;
-        if (player) player.UpdateScore(currentScore);
-    }
-
-    // Returns current score for UI to read later
-    public int GetScore()
-    {
-        return currentScore;
-    }
-
-    public int GetKills()
-    {
-        return currentKills;
-    }
+  // Returns current score as kills for difficulty scaling
+  public int GetKills()
+  {
+    return currentScore;
+  }
 }

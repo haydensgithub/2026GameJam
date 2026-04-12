@@ -124,7 +124,7 @@ public class GenericSoldier : ControllableBody, IControllableBody
 
     protected override void Die()
     {
-        Score.Instance.OnGenericKilled();
+        Gem.SpawnGem(gemPrefab, transform.position, 50);
         base.Die();
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Gem : MonoBehaviour
 {
-  public int creditValue = 5;
+  public int scoreValue = 5;
   public float magnetizeRadius = 10f;
   public float magnetizeSpeed = 8f;
   public float restDuration = 1f;
@@ -54,26 +54,26 @@ public class Gem : MonoBehaviour
     }
   }
 
-  // Called when gem touches the player body
+  // Called when gem touches the player body, adds score
   void OnTriggerEnter(Collider other)
   {
     ControllableBody body = other.GetComponentInParent<ControllableBody>();
     if (body != null && body.IsPossessed())
     {
-      if (CreditManager.Instance != null)
+      if (Score.Instance != null)
       {
-        CreditManager.Instance.AddCredits(creditValue);
+        Score.Instance.AddScore(scoreValue);
       }
       Destroy(gameObject);
     }
   }
 
-  // Spawns a gem at the given position with a set credit value
+  // Spawns a gem at the given position with a set score value
   public static void SpawnGem(GameObject gemPrefab, Vector3 position, int value)
   {
     if (gemPrefab == null) return;
     GameObject gem = Instantiate(gemPrefab, position, Quaternion.identity);
     Gem gemScript = gem.GetComponent<Gem>();
-    if (gemScript != null) gemScript.creditValue = value;
+    if (gemScript != null) gemScript.scoreValue = value;
   }
 }

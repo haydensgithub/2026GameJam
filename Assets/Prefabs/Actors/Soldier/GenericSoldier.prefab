@@ -76,6 +76,7 @@ MonoBehaviour:
   launchUpwardVelocity: 6
   launchDrag: 20
   FreeThinker: 1
+  gemPrefab: {fileID: 1639783622978740128, guid: 69d5cb7422407db4090fbe026d7181db, type: 3}
   DashDistance: 4
   DashTime: 0.15
   DashCooldown: 2
