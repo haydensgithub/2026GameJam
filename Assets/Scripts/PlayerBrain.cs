@@ -105,7 +105,6 @@ public class PlayerBrain : MonoBehaviour
             if (body == currentBody)
                 continue;
 
-            SoundManager.Instance.PlayPossess();
             PossessBody(body);
             return;
         }
@@ -128,6 +127,7 @@ public class PlayerBrain : MonoBehaviour
         UpdateHealth();
         UpdateSecondaries();
         DecayTimer = DecayInterval;
+        SoundManager.Instance.PlayPossess();
     }
 
     public void UpdateHealth()

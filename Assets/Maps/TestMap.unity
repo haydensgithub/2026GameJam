@@ -10713,6 +10713,64 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &951869605
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 951869607}
+  - component: {fileID: 951869606}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &951869606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951869605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 784501d190e084548a89a453025fee38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  playerTakeDamage: {fileID: 8300000, guid: f967fdd6cb8b4144494e9d3f19a37f5f, type: 3}
+  playerShoot: {fileID: 8300000, guid: 1a27f47f59242a74ca521bceb2b3522d, type: 3}
+  playerDeath: {fileID: 8300000, guid: 4f20db5885ef0b24bbb222a95785e8fe, type: 3}
+  enemyTakeDamage: {fileID: 8300000, guid: f967fdd6cb8b4144494e9d3f19a37f5f, type: 3}
+  enemyShoot: {fileID: 8300000, guid: 1a27f47f59242a74ca521bceb2b3522d, type: 3}
+  enemyShootRocket: {fileID: 0}
+  enemyShootBomb: {fileID: 0}
+  bombDestroy: {fileID: 8300000, guid: ae2e9974b80584c40b74897c88bcfa9c, type: 3}
+  gemSpawn: {fileID: 8300000, guid: b20ef52ad7e13e24e934b56c4e946839, type: 3}
+  gemPickup: {fileID: 0}
+  possess: {fileID: 8300000, guid: 3f97edb166fbb114796d6ba7d697d658, type: 3}
+  cantPossess: {fileID: 8300000, guid: 6b5ad3b9863dc7043bb1abe83e39dc3a, type: 3}
+  rain: {fileID: 0}
+  wind: {fileID: 0}
+--- !u!4 &951869607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951869605}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.69643, y: -0.4917, z: -10.66634}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1100586754
 GameObject:
   m_ObjectHideFlags: 0
@@ -21290,3 +21348,4 @@ SceneRoots:
   - {fileID: 1713825162}
   - {fileID: 1774631949}
   - {fileID: 1698559615}
+  - {fileID: 951869607}
