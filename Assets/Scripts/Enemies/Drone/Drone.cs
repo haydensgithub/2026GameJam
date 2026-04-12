@@ -1,16 +1,16 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class Drone : ControllableBody, IControllableBody
 {
     public float flySpeed = 2;
+    public float playerFlySpeed = 6;
 
     private CharacterController charController;
     private ShootingComponent shootingComponent;
 
 
-  // Start is called once before the first execution of Update after the MonoBehaviour is created
-  void Start()
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
     {
         BodyStart();
         charController = GetComponent<CharacterController>();
@@ -33,13 +33,13 @@ public class Drone : ControllableBody, IControllableBody
     override public void SetAimInput(Vector2 aim, float mouseSensitivity)
     {
         cameraYaw += aim.x * mouseSensitivity;
-        cameraPitch -=aim.y * mouseSensitivity;
+        cameraPitch -= aim.y * mouseSensitivity;
 
         cameraPitch = Mathf.Clamp(cameraPitch, -80, 80);
 
         transform.rotation = Quaternion.Euler(0, cameraYaw, 0);
 
-        if(CameraLocation != null)
+        if (CameraLocation != null)
         {
             CameraLocation.transform.localRotation = Quaternion.Euler(cameraPitch, 0, 0);
         }
@@ -47,18 +47,24 @@ public class Drone : ControllableBody, IControllableBody
 
     override public void PressJump()
     {
-        charController.Move(transform.up * Time.deltaTime * flySpeed);
+        float tempFlySpeed;
+        if (FreeThinker) tempFlySpeed = flySpeed;
+        else tempFlySpeed = playerFlySpeed;
+        charController.Move(transform.up * Time.deltaTime * tempFlySpeed);
     }
 
     override public void PressCrouch()
     {
-        charController.Move(-transform.up * Time.deltaTime * flySpeed);
+        float tempFlySpeed;
+        if (FreeThinker) tempFlySpeed = flySpeed;
+        else tempFlySpeed = playerFlySpeed;
+        charController.Move(-transform.up * Time.deltaTime * tempFlySpeed);
     }
 
     public override void OnPossessed(PlayerBrain brain)
     {
         base.OnPossessed(brain);
-        verticalVelocity = new Vector3 (0, 0, 0);
+        verticalVelocity = new Vector3(0, 0, 0);
     }
 
     public override void OnUnpossessed()
@@ -67,6 +73,12 @@ public class Drone : ControllableBody, IControllableBody
     }
     public override void PressPrimary()
     {
-       // if (shootingComponent != null) shootingComponent.TryShoot(false);
+        if (shootingComponent != null) shootingComponent.TryShoot(false, playerBrain.myCamera.transform.rotation);
+    }
+
+    override protected void Die()
+    {
+        Score.Instance.OnDroneKilled();
+        base.Die();
     }
 }

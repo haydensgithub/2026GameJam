@@ -71,4 +71,10 @@ public class GenericSoldier : ControllableBody, IControllableBody
         
         if (shootingComponent != null) shootingComponent.TryShoot(false, playerBrain.myCamera.transform.rotation);
     }
+
+    protected override void Die()
+    {
+        Score.Instance.OnGenericKilled();
+        base.Die();
+    }
 }

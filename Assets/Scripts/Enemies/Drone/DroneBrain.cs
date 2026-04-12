@@ -28,23 +28,23 @@ public class DroneBrain : EnemyBrain
     public override void BrainUpdate()
     {
         base.BrainUpdate();
-        print("test");
 
         // Movement
         if (DistanceToPlayer() > ShootingRange) WalkToPlayer();
         else if (DistanceToPlayer() < ScaredRange) RunFromPlayer();
         else LookAtPlayer();
 
-        if (DistanceToGround() < HoverFloor) Body.verticalVelocity = transform.up;
-        else if (DistanceToGround() > HoverCeiling) Body.verticalVelocity = transform.up;
+        if (DistanceAbovePlayer() < HoverFloor) Body.verticalVelocity = transform.up;
+        else if (DistanceAbovePlayer() > HoverCeiling) Body.verticalVelocity = -transform.up;
         else Body.verticalVelocity = new Vector3(0f, 0f, 0f);
-        print(DistanceToGround());
 
         // Shooting
         ShootTimer -= Time.deltaTime;
         if (ShootTimer <= 0)
         {
-            shootingComponent.TryShoot(true, Body.transform.rotation);
+            Vector3 direction = (Player.currentBody.transform.position - shootingComponent.firePoint.transform.position).normalized;
+            Quaternion aimRotation = Quaternion.LookRotation(direction);
+            shootingComponent.TryShoot(true, aimRotation);
             ShootTimer = ShootCooldown;
         }
     }

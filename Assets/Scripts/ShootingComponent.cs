@@ -41,5 +41,9 @@ public class ShootingComponent : MonoBehaviour
             projectile.speed = projectileSpeed;
             projectile.Initialize(targetTag);
         }
+        else
+        {
+            print("blah blah");
+        }
     }
 }

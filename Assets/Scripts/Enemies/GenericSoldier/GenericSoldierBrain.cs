@@ -36,7 +36,9 @@ public class GenericSoldierBrain : EnemyBrain
         ShootTimer -= Time.deltaTime;
         if(ShootTimer <= 0)
         {
-            shootingComponent.TryShoot(true, Body.transform.rotation);
+            Vector3 direction = (Player.currentBody.transform.position - shootingComponent.firePoint.transform.position).normalized;
+            Quaternion aimRotation = Quaternion.LookRotation(direction);
+            shootingComponent.TryShoot(true, aimRotation);
             ShootTimer = ShootCooldown;
         }
     }

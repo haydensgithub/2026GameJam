@@ -76,7 +76,7 @@ public class ControllableBody : MonoBehaviour, IControllableBody
         if (Health <= 0) Die();
     }
 
-    private void Die()
+    virtual protected void Die()
     {
         if (FreeThinker) Destroy(gameObject);
         else if (playerBrain) playerBrain.LoseGame();

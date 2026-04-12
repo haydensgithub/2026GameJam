@@ -47,6 +47,11 @@ public class EnemyBrain : MonoBehaviour
         else return 0;
     }
 
+    public float DistanceAbovePlayer()
+    {
+        return Body.transform.position.y - Player.currentBody.transform.position.y;
+    }
+
     protected void LookAtPlayer()
     {
         Vector3 PlayerLoc = Player.currentBody.transform.position;
