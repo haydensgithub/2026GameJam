@@ -100,7 +100,8 @@ MonoBehaviour:
   Brain: {fileID: 4812028999723090835}
   CameraLocation: {fileID: 4506653465032045553}
   SkinnedMesh: {fileID: 0}
-  Meshes: []
+  Meshes:
+  - {fileID: 7573826572518104432}
   MaxHealth: 12
   Health: 0
   maxSecondaryCharges: 2
@@ -122,6 +123,7 @@ MonoBehaviour:
   launchUpwardVelocity: 6
   launchDrag: 20
   FreeThinker: 1
+  gemPrefab: {fileID: 661207217626920149, guid: e6b8b88ea74cb4542861ed02b01fd0a0, type: 3}
   DashDistance: 4
   DashTime: 0.15
   DashCooldown: 2
@@ -314,5 +316,10 @@ PrefabInstance:
 --- !u!4 &3816913202809005075 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 13a444d41ae517047bbb30bf2397edfc, type: 3}
+  m_PrefabInstance: {fileID: 3707270809280087032}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7573826572518104432 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2708497312253239672, guid: 13a444d41ae517047bbb30bf2397edfc, type: 3}
   m_PrefabInstance: {fileID: 3707270809280087032}
   m_PrefabAsset: {fileID: 0}
