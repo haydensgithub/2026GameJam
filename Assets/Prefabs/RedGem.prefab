@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8541310665907578050}
   m_Layer: 0
   m_Name: RedGem
-  m_TagString: Untagged
+  m_TagString: Gem
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71,7 +71,7 @@ MonoBehaviour:
       OptimizedTopology: 0
       TransformVersion: 0
   sourceMesh: {fileID: 0}
-  sourceMeshRendererGUID: 34924d6c-219e-4d09-af73-1401f17e794e
+  sourceMeshRendererGUID: 1cae7e21-a744-4770-aa73-a76bb2b54778
   guid: 37647bb7-7588-4172-bfd0-155abc7a9ac3
   localOptions:
     RecalculateTangents: 0

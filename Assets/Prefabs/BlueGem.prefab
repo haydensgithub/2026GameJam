@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8714998429406456641}
   m_Layer: 0
   m_Name: BlueGem
-  m_TagString: Untagged
+  m_TagString: Gem
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71,7 +71,7 @@ MonoBehaviour:
       OptimizedTopology: 0
       TransformVersion: 0
   sourceMesh: {fileID: 0}
-  sourceMeshRendererGUID: 86fd7b4a-5faa-49bc-90e6-e84b8966d1a8
+  sourceMeshRendererGUID: 58bfd67f-6666-4b4c-9376-afbd403850e7
   guid: 37647bb7-7588-4172-bfd0-155abc7a9ac3
   localOptions:
     RecalculateTangents: 0

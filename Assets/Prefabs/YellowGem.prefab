@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1049634445117603806}
   m_Layer: 0
   m_Name: YellowGem
-  m_TagString: Untagged
+  m_TagString: Gem
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71,7 +71,7 @@ MonoBehaviour:
       OptimizedTopology: 0
       TransformVersion: 0
   sourceMesh: {fileID: 0}
-  sourceMeshRendererGUID: a5dede3a-d026-49e2-81cd-4383ab492c9e
+  sourceMeshRendererGUID: 947ad758-c7a1-4e76-b572-6d16df49cfa1
   guid: 37647bb7-7588-4172-bfd0-155abc7a9ac3
   localOptions:
     RecalculateTangents: 0

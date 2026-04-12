@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4326345570217806048}
   m_Layer: 6
   m_Name: Drone
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -112,6 +112,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   RammingCooldown: 0
+  humClip: {fileID: 0}
 --- !u!114 &8362908167893759762
 MonoBehaviour:
   m_ObjectHideFlags: 0
