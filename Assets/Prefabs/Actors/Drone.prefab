@@ -102,7 +102,7 @@ MonoBehaviour:
   launchUpwardVelocity: 6
   launchDrag: 20
   FreeThinker: 1
-  gemPrefab: {fileID: 8346665310833135281, guid: 49bee2f7b337a9d43b80fe65f66b682c, type: 3}
+  gemPrefab: {fileID: 8346665310833135281, guid: 511ae95370681e544979746edcbd2801, type: 3}
   flySpeed: 2
   playerFlySpeed: 8
   RammingTime: 0.15

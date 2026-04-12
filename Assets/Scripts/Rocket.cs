@@ -21,7 +21,7 @@ public class Rocket : MonoBehaviour
     void Update()
     {
         transform.Translate(Vector3.forward * speed * Time.deltaTime);
-        if (Physics.Raycast(transform.position, transform.forward, groundCheckDistance, groundMask)) Explode();
+        //if (Physics.Raycast(transform.position, transform.forward, groundCheckDistance, groundMask)) Explode();
     }
 
     void OnTriggerEnter(Collider other)
