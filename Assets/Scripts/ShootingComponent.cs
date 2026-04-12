@@ -70,7 +70,7 @@ public class ShootingComponent : MonoBehaviour
         }
     }
 
-    public void ShootBomb(bool EnemyShoot, Quaternion SpecialRotation)
+    public void ShootBomb(bool EnemyShoot, Quaternion SpecialRotation, GameObject Creator)
     {
         if (rocketPrefab == null || firePoint == null)
         {
@@ -89,6 +89,11 @@ public class ShootingComponent : MonoBehaviour
         {
             projectile.speed = projectileSpeed;
             projectile.Initialize(targetTag);
+
+            Bomb bomb;
+            if(bomb = proj.GetComponent<Bomb>()){
+                bomb.creator = Creator;
+            }
         }
 
     }

@@ -130,9 +130,10 @@ MonoBehaviour:
   gravity: 20
   groundCheckDistance: 0.35
   bodyCheckRadius: 0.4
+  creator: {fileID: 0}
   groundMask:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 256
   controllablebodMask:
     serializedVersion: 2
     m_Bits: 64

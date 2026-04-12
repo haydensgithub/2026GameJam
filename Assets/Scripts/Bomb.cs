@@ -1,3 +1,4 @@
+using Mono.Cecil;
 using UnityEngine;
 
 public class Bomb : MonoBehaviour
@@ -7,11 +8,13 @@ public class Bomb : MonoBehaviour
     public float gravity = 20f;
     public float groundCheckDistance = 0.35f;
     public float bodyCheckRadius = 0.4f;
+    public GameObject creator;
     public LayerMask groundMask;
     public LayerMask controllablebodMask;
 
     private Vector3 velocity;
     private bool initialized;
+    private int SafteyFrames = 8;
 
     void Start()
     {
@@ -37,6 +40,7 @@ public class Bomb : MonoBehaviour
         {
             Explode();
         }
+        SafteyFrames--;
     }
 
     public void InitializeLob(Vector3 launchVelocity)
@@ -56,7 +60,7 @@ public class Bomb : MonoBehaviour
 
         for (int i = 0; i < hits.Length; i++)
         {
-            if (hits[i].gameObject != gameObject)
+            if (hits[i].gameObject != gameObject && hits[i].gameObject != creator)
             {
                 return true;
             }
