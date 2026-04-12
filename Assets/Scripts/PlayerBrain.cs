@@ -151,6 +151,7 @@ public class PlayerBrain : MonoBehaviour
 
     public void LoseGame()
     {
+        SoundManager.Instance.PlayPlayerDeath();
         inputActions.Disable();
         LossPanel.gameObject.SetActive(true);
         gameObject.SetActive(false);

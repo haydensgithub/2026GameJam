@@ -7,6 +7,7 @@ public class SoundManager : MonoBehaviour
   // Player sounds
   public AudioClip playerTakeDamage;
   public AudioClip playerShoot;
+  public AudioClip playerDeath;
 
   // Enemy sounds
   public AudioClip enemyTakeDamage;
@@ -83,6 +84,11 @@ public class SoundManager : MonoBehaviour
   public void PlayPlayerShoot()
   {
     PlaySound(playerShoot);
+  }
+
+  public void PlayPlayerDeath()
+  {
+    PlaySound(playerDeath);
   }
 
   public void PlayEnemyTakeDamage(Vector3 position)
