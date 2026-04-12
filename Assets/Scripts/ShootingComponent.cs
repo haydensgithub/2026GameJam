@@ -36,6 +36,9 @@ public class ShootingComponent : MonoBehaviour
             Debug.Log("ShootingComponent on " + gameObject.name + " is missing projectile or firepoint!");
             return;
         }
+        if (EnemyShoot) SoundManager.Instance.PlayEnemyShoot(firePoint.position);
+        else SoundManager.Instance.PlayPlayerShoot();
+
         GameObject proj;
         Vector3 position;
         if (EnemyShoot) position = firePoint.position;
@@ -51,13 +54,15 @@ public class ShootingComponent : MonoBehaviour
         }
     }
 
+    // Spawns a rocket from the player fire point
     public void ShootRocket(Quaternion SpecialRotation)
     {
-        if (rocketPrefab == null || firePoint == null)
+        if (rocketPrefab == null || playerFirePoint == null)
         {
-            Debug.Log("ShootingComponent on " + gameObject.name + " is missing projectile or firepoint!");
+            Debug.Log("ShootingComponent on " + gameObject.name + " is missing rocket or firepoint!");
             return;
         }
+        SoundManager.Instance.PlayPlayerShoot();
         GameObject proj;
         Vector3 position = playerFirePoint.position;
         proj = Instantiate(rocketPrefab, position, SpecialRotation);
@@ -72,10 +77,13 @@ public class ShootingComponent : MonoBehaviour
 
     public void ShootBomb(bool EnemyShoot, Quaternion SpecialRotation, GameObject Creator)
     {
-        if (rocketPrefab == null || firePoint == null)
+        if (bombPrefab == null || firePoint == null)
         {
             return;
         }
+
+        if (EnemyShoot) SoundManager.Instance.PlayEnemyShootBomb(firePoint.position);
+        else SoundManager.Instance.PlayEnemyShootBomb(playerFirePoint.position);
 
         GameObject proj;
         Vector3 position;
@@ -95,6 +103,5 @@ public class ShootingComponent : MonoBehaviour
                 bomb.creator = Creator;
             }
         }
-
     }
 }
