@@ -75,8 +75,7 @@ public class ShootingComponent : MonoBehaviour
         }
     }
 
-    // Spawns a bomb from the correct fire point based on who is shooting
-    public void ShootBomb(bool EnemyShoot, Quaternion SpecialRotation)
+    public void ShootBomb(bool EnemyShoot, Quaternion SpecialRotation, GameObject Creator)
     {
         if (bombPrefab == null || firePoint == null)
         {
@@ -98,6 +97,11 @@ public class ShootingComponent : MonoBehaviour
         {
             projectile.speed = projectileSpeed;
             projectile.Initialize(targetTag);
+
+            Bomb bomb;
+            if(bomb = proj.GetComponent<Bomb>()){
+                bomb.creator = Creator;
+            }
         }
     }
 }

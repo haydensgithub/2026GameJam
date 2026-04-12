@@ -120,7 +120,7 @@ public class Brute : ControllableBody, IControllableBody
     public override void PressPrimary()
     {
         if (ShootCooldown > 0) return;
-        if (shootingComponent != null) shootingComponent.ShootBomb(false, playerBrain.myCamera.transform.rotation);
+        if (shootingComponent != null) shootingComponent.ShootBomb(false, playerBrain.myCamera.transform.rotation, gameObject);
         ShootCooldown = ShootInterval;
     }
 
