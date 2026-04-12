@@ -100,6 +100,8 @@ public class ControllableBody : MonoBehaviour, IControllableBody
     public void TryHitBody(int Damage)
     {
         Health -= Damage;
+        if (IsPossessed()) SoundManager.Instance.PlayPlayerTakeDamage();
+        else SoundManager.Instance.PlayEnemyTakeDamage(transform.position);
         if (Health <= 0) Die();
         if (playerBrain) playerBrain.UpdateHealth();
     }

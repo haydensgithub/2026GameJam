@@ -21,10 +21,16 @@ public class Brute : ControllableBody, IControllableBody
     private CharacterController charController;
     private ShootingComponent shootingComponent;
 
+    // Sound stuff
+    private AudioSource audioSource;
+    public AudioClip footstepClip;
+    public float footstepInterval = 0.5f;
+    private float footstepTimer = 0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    private void Awake()
+  // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+  private void Awake()
     {
         charController = GetComponent<CharacterController>();
         shootingComponent = GetComponent<ShootingComponent>();
@@ -33,12 +39,23 @@ public class Brute : ControllableBody, IControllableBody
     {
         BodyStart();
         DashSpeed = DashDistance / DashTime;
-    }
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.spatialBlend = 1f;
+  }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         BodyUpdate();
+        if (FreeThinker)
+        {
+            footstepTimer += Time.deltaTime;
+            if (footstepTimer >= footstepInterval)
+            {
+                if (footstepClip != null) audioSource.PlayOneShot(footstepClip);
+                footstepTimer = 0f;
+            }
+        }
         if (!CanDash)
         {
             DashCooldown -= Time.deltaTime;

@@ -60,6 +60,7 @@ public class Gem : MonoBehaviour
     ControllableBody body = other.GetComponentInParent<ControllableBody>();
     if (body != null && body.IsPossessed())
     {
+      SoundManager.Instance.PlayGemPickup();
       if (Score.Instance != null)
       {
         Score.Instance.AddScore(scoreValue);
@@ -75,5 +76,6 @@ public class Gem : MonoBehaviour
     GameObject gem = Instantiate(gemPrefab, position, Quaternion.identity);
     Gem gemScript = gem.GetComponent<Gem>();
     if (gemScript != null) gemScript.scoreValue = value;
+    SoundManager.Instance.PlayGemSpawn();
   }
 }

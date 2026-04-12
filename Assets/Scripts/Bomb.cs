@@ -68,6 +68,7 @@ public class Bomb : MonoBehaviour
     void Explode()
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, 4, controllablebodMask);
+        
 
         for (int i = 0; i < hits.Length; i++)
         {
@@ -81,7 +82,7 @@ public class Bomb : MonoBehaviour
                 if (body.IsPossessed()) body.LaunchBody(LaunchVector);
             }
         }
-
+        SoundManager.Instance.PlayBombDestroy(transform.position);
         Destroy(gameObject);
     }
 }
