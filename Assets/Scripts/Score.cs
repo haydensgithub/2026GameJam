@@ -5,6 +5,7 @@ public class Score : MonoBehaviour
   public static Score Instance;
 
   private int currentScore = 0;
+  private int totalKills = 0;
   private PlayerBrain playerBrain;
 
   void Awake()
@@ -18,12 +19,19 @@ public class Score : MonoBehaviour
     playerBrain = FindFirstObjectByType<PlayerBrain>();
   }
 
-  // Adds points to the score and updates the UI
+  // Called when a gem is picked up, adds to score
   public void AddScore(int amount)
   {
     currentScore += amount;
     Debug.Log("Score: " + currentScore);
     if (playerBrain != null) playerBrain.UpdateScore(currentScore);
+  }
+
+  // Called when an enemy dies, tracks kills for difficulty
+  public void RegisterKill()
+  {
+    totalKills++;
+    Debug.Log("Kills: " + totalKills);
   }
 
   // Returns current score for UI
@@ -32,9 +40,9 @@ public class Score : MonoBehaviour
     return currentScore;
   }
 
-  // Returns current score as kills for difficulty scaling
+  // Returns kill count for difficulty scaling
   public int GetKills()
   {
-    return currentScore;
+    return totalKills;
   }
 }
